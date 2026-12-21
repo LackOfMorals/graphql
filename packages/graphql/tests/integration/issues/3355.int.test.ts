@@ -17,15 +17,15 @@ describe("https://github.com/neo4j/graphql/issues/3355", () => {
         cdcEnabled = await testHelper.assertCDCEnabled();
     });
 
+    beforeEach((context) => {
+        context.skip(!cdcEnabled, "CDC is not available on the test database");
+    });
+
     afterAll(async () => {
         await testHelper.close();
     });
 
     test("should return info object when subscriptions enabled", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const typeDefs = `
             type ${Movie} @node {
                 id: ID!

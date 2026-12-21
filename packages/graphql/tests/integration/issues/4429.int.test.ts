@@ -29,6 +29,10 @@ describe("https://github.com/neo4j/graphql/issues/4429", () => {
         }
     });
 
+    beforeEach((context) => {
+        context.skip(!cdcEnabled, "CDC is not available on the test database");
+    });
+
     beforeEach(() => {
         User = testHelper.createUniqueType("User");
         Tenant = testHelper.createUniqueType("Tenant");
@@ -169,10 +173,6 @@ describe("https://github.com/neo4j/graphql/issues/4429", () => {
     });
 
     test("create tenant with nested openingDays and openHoursInterval - subscriptions disabled", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         await testHelper.initNeo4jGraphQL({
             typeDefs,
             features: {
@@ -193,10 +193,6 @@ describe("https://github.com/neo4j/graphql/issues/4429", () => {
     });
 
     test("create tenant with nested openingDays and openHoursInterval - subscriptions enabled", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         await testHelper.initNeo4jGraphQL({
             typeDefs,
             features: {

@@ -18,6 +18,10 @@ describe("https://github.com/neo4j/graphql/issues/2261", () => {
         await testHelper.close();
     });
 
+    beforeEach((context) => {
+        context.skip(!cdcEnabled, "CDC is not available on the test database");
+    });
+
     beforeEach(async () => {
         ProgrammeItem = testHelper.createUniqueType("ProgrammeItem");
         Edition = testHelper.createUniqueType("Edition");
@@ -54,10 +58,6 @@ describe("https://github.com/neo4j/graphql/issues/2261", () => {
     });
 
     test("nested query with top level @cypher directive with subscriptions should return valid Cypher", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         await testHelper.executeCypher(
             `CREATE (e:${Edition} {id: "ed-id"})<-[:HAS_EDITION]-(p:${ProgrammeItem} {id: "p-id"})`
         );

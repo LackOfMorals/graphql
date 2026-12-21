@@ -3,7 +3,6 @@
  * Neo4j Sweden AB [http://neo4j.com]
  */
 
-import console from "console";
 import { generate } from "randomstring";
 import { createBearerToken } from "../../../utils/create-bearer-token";
 import { TestHelper } from "../../../utils/tests-helper";
@@ -16,15 +15,15 @@ describe("Subscriptions delete", () => {
         cdcEnabled = await testHelper.assertCDCEnabled();
     });
 
+    beforeEach((context) => {
+        context.skip(!cdcEnabled, "CDC is not available on the test database");
+    });
+
     afterAll(async () => {
         await testHelper.close();
     });
 
     test("should throw Forbidden when deleting a node with invalid allow", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const typeUser = testHelper.createUniqueType("User");
         const typeDefs = `
         type ${typeUser.name} @node {

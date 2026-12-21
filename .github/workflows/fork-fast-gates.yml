@@ -1,0 +1,147 @@
+# Fast gates for the LackOfMorals/graphql fork (see AGENTS.md, "Final gates").
+# The upstream workflows assume Neo4j's own setup (Aura, SonarCloud, the CLA check) and only run on PRs into
+# release branches. This workflow runs on every PR, including stacked PRs into feature branches, and needs no
+# secrets and no database. Lint, format and license checks look only at the files a change adds or modifies,
+# the same as upstream's reviewdog lint, so existing debt on dev does not fail a PR.
+
+name: Fork fast gates
+
+on:
+  pull_request:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-fast-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    if: github.repository == 'LackOfMorals/graphql'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    outputs:
+      typescript: ${{ steps.filter.outputs.typescript }}
+      typescript_files: ${{ steps.filter.outputs.typescript_files }}
+      markdown: ${{ steps.filter.outputs.markdown }}
+      markdown_files: ${{ steps.filter.outputs.markdown_files }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          list-files: shell
+          filters: |
+            typescript:
+              - added|modified: 'packages/**/*.ts'
+            markdown:
+              - added|modified: '**/*.md'
+
+  lint:
+    needs: changes
+    if: github.repository == 'LackOfMorals/graphql' && (needs.changes.outputs.typescript == 'true' || needs.changes.outputs.markdown == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.0
+          cache: yarn
+          package-manager-cache: false
+      - name: Install dependencies
+        run: yarn --immutable
+      - name: ESLint on changed TypeScript files
+        if: needs.changes.outputs.typescript == 'true'
+        env:
+          FILES: ${{ needs.changes.outputs.typescript_files }}
+        run: eval "npx eslint --max-warnings=0 $FILES"
+      - name: Prettier on changed TypeScript files
+        if: needs.changes.outputs.typescript == 'true'
+        env:
+          FILES: ${{ needs.changes.outputs.typescript_files }}
+        run: eval "npx prettier --check $FILES"
+      - name: Markdownlint on changed Markdown files (changesets excluded, as upstream)
+        if: needs.changes.outputs.markdown == 'true'
+        env:
+          FILES: ${{ needs.changes.outputs.markdown_files }}
+        run: |
+          eval "set -- $FILES"
+          docs=()
+          for file in "$@"; do
+            case "$file" in
+              .changeset/*) ;;
+              *) docs+=("$file") ;;
+            esac
+          done
+          if [ "${#docs[@]}" -gt 0 ]; then
+            npx --yes markdownlint-cli --config ./.markdownlint.json "${docs[@]}"
+          fi
+
+  license-header-check:
+    needs: changes
+    if: github.repository == 'LackOfMorals/graphql' && needs.changes.outputs.typescript == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: "^1.17.0"
+      - name: Install addlicense
+        run: go install github.com/google/addlicense@latest
+      - name: Run addlicense on changed TypeScript files
+        env:
+          FILES: ${{ needs.changes.outputs.typescript_files }}
+        run: eval "addlicense -f ./addlicense -check $FILES"
+
+  typecheck:
+    if: github.repository == 'LackOfMorals/graphql'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.0
+          cache: yarn
+          package-manager-cache: false
+      - name: Install dependencies
+        run: yarn --immutable
+      - name: Type-check @neo4j/graphql sources and tests
+        run: npx tsc --noEmit -p packages/graphql/tsconfig.json
+      - name: Type-check @neo4j/introspector sources and tests
+        run: npx tsc --build packages/introspector/tsconfig.json
+
+  tests:
+    if: github.repository == 'LackOfMorals/graphql'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [unit, schema, tck]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.0
+          cache: yarn
+          package-manager-cache: false
+      - name: Install dependencies
+        run: yarn --immutable
+      - name: Run the ${{ matrix.suite }} suite
+        working-directory: packages/graphql
+        run: yarn test:${{ matrix.suite }}

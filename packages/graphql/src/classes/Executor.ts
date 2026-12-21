@@ -36,7 +36,7 @@ import {
 
 const debug = Debug(DEBUG_EXECUTE);
 
-const SUPPORTED_CYPHER_VERSION = "5";
+export const SUPPORTED_CYPHER_VERSION = "5";
 
 interface DriverLike {
     session(config);
@@ -111,7 +111,8 @@ export class Executor {
         query: string,
         parameters: Record<string, any>,
         sessionMode: SessionMode,
-        info?: GraphQLResolveInfo
+        // Kept so callers can keep passing the resolve info; nothing reads it.
+        _info?: GraphQLResolveInfo
     ): Promise<QueryResult> {
         this.validateAgainstConflictingParams(parameters);
         const params = { ...this.cypherParams, ...parameters };
@@ -122,7 +123,6 @@ export class Executor {
                     parameters: params,
                     driver: this.executionContext,
                     sessionMode,
-                    info,
                 });
             }
 
@@ -213,13 +213,11 @@ export class Executor {
         parameters,
         driver,
         sessionMode,
-        info,
     }: {
         query: string;
         parameters: Record<string, any>;
         driver: Driver;
         sessionMode: SessionMode;
-        info?: GraphQLResolveInfo;
     }): Promise<QueryResult> {
         const session = driver.session({
             // Always specify a default database to avoid requests for routing table

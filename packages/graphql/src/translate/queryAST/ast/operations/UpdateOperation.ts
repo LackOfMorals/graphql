@@ -13,12 +13,26 @@ import type { AuthorizationFilters } from "../filters/authorization-filters/Auth
 import type { InputField } from "../input-fields/InputField";
 import type { SelectionPattern } from "../selection/SelectionPattern/SelectionPattern";
 import type { ReadOperation } from "./ReadOperation";
+import { isRelationshipGuardEnabled } from "../../utils/relationship-guard";
+import { MutationOperationField } from "../input-fields/MutationOperationField";
+import { DeleteOperation } from "./DeleteOperation";
+import { DisconnectOperation } from "./DisconnectOperation";
+import { CompositeDisconnectOperation } from "./composite/CompositeDisconnectOperation";
 import { Operation, type OperationTranspileResult } from "./operations";
 
 import type { RelationshipAdapter } from "../../../../schema-model/relationship/model-adapters/RelationshipAdapter";
 import { wrapSubqueriesInCypherCalls } from "../../utils/wrap-subquery-in-calls";
 import type { Filter } from "../filters/Filter";
 import { ParamInputField } from "../input-fields/ParamInputField";
+
+function removesEdges(input: InputField): boolean {
+    return (
+        input instanceof MutationOperationField &&
+        (input.mutationOperation instanceof DisconnectOperation ||
+            input.mutationOperation instanceof CompositeDisconnectOperation ||
+            input.mutationOperation instanceof DeleteOperation)
+    );
+}
 
 export class UpdateOperation extends Operation {
     public readonly target: ConcreteEntityAdapter;
@@ -104,7 +118,28 @@ export class UpdateOperation extends Operation {
             return input.getSetParams(nestedContext);
         });
 
-        const mutationSubqueries = Array.from(this.inputFields.values())
+        // Opt-in library-side guard: collect connect/disconnect validations to run once after all nested writes.
+        const previousDeferredGuards = context.env.deferredGuards;
+        const deferredGuards = {
+            source: nestedContext.target,
+            validations: new Map<string, Cypher.Clause>(),
+        };
+        context.env.deferredGuards = isRelationshipGuardEnabled(context.neo4jGraphQLContext)
+            ? deferredGuards
+            : undefined;
+
+        // With either opt-in enforcement flag, edges are removed before new ones are added, so an unfiltered
+        // `disconnect: {}` does not delete the edge the same mutation just connected.
+        const libraryEnforcement = context.neo4jGraphQLContext.features?.libraryEnforcement;
+        const orderedInputFields =
+            isRelationshipGuardEnabled(context.neo4jGraphQLContext) || libraryEnforcement?.toOneRelationshipMutations
+                ? [
+                      ...this.inputFields.filter((input) => removesEdges(input)),
+                      ...this.inputFields.filter((input) => !removesEdges(input)),
+                  ]
+                : this.inputFields;
+
+        const mutationSubqueries = Array.from(orderedInputFields.values())
             .flatMap((input) => {
                 const subqueries = input.getSubqueries(nestedContext);
                 const authSubqueries = input.getAuthorizationSubqueries(nestedContext);
@@ -117,6 +152,11 @@ export class UpdateOperation extends Operation {
                 return Cypher.utils.concat(...subqueries, ...authSubqueries);
             })
             .filter((s) => s !== undefined);
+        context.env.deferredGuards = previousDeferredGuards;
+        const guardValidations = Array.from(deferredGuards.validations.values()).flatMap((validate) => [
+            new Cypher.With("*"),
+            validate,
+        ]);
 
         // This is a small optimization, to avoid subqueries with no changes
         // Top level should still be generated for projection
@@ -160,6 +200,7 @@ export class UpdateOperation extends Operation {
             withAndSet,
             afterFilterSubqueries.length > 0 ? new Cypher.With("*") : undefined,
             ...mutationSubqueries.map((sq) => Cypher.utils.concat(new Cypher.With("*"), new Cypher.Call(sq, "*"))),
+            ...guardValidations,
             ...afterFilterSubqueries,
             ...this.getAuthorizationClausesAfter(nestedContext) // THESE ARE "AFTER" AUTH
         );

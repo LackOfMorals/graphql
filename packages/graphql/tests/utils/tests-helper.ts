@@ -20,7 +20,7 @@ import { NeoExpectNode } from "./neo-expect/expect-node";
 import { NeoExpectRelationship } from "./neo-expect/expect-relationship";
 
 const INT_TEST_DB_NAME = "neo4jgraphqlinttestdatabase";
-const DEFAULT_DB = "neo4j";
+const DEFAULT_DB = process.env.NEO_DATABASE ?? "neo4j"; // Aura names its database after the instance
 const readWriteUser = "neo4jgraphqlinttestuser";
 
 export class TestHelper {

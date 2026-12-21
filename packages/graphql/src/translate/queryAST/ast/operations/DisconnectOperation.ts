@@ -8,6 +8,7 @@ import type { ConcreteEntityAdapter } from "../../../../schema-model/entity/mode
 import type { RelationshipAdapter } from "../../../../schema-model/relationship/model-adapters/RelationshipAdapter";
 import { filterTruthy } from "../../../../utils/utils";
 import { checkEntityAuthentication } from "../../../authorization/check-authentication";
+import { createRelationshipGuard, validateOrDefer } from "../../utils/relationship-guard";
 import { isConcreteEntity } from "../../utils/is-concrete-entity";
 import { wrapAuthFiltersInCypherCalls, wrapSubqueriesInCypherCalls } from "../../utils/wrap-subquery-in-calls";
 import type { QueryASTContext } from "../QueryASTContext";
@@ -168,12 +169,24 @@ export class DisconnectOperation extends MutationOperation {
 
         const deleteClause = new Cypher.With("*").delete(nestedContext.relationship!);
 
+        // Opt-in library-side cardinality guard: lock the source before reading edges, validate after deleting.
+        const guard = isConcreteEntity(this.relationship.source)
+            ? createRelationshipGuard({
+                  source: context.target,
+                  relationship: this.relationship,
+                  neo4jGraphQLContext: context.neo4jGraphQLContext,
+                  effect: "removes-edges",
+              })
+            : undefined;
+
         const clauses = Cypher.utils.concat(
+            ...(guard ? [guard.lock] : []),
             matchClause,
             ...this.getAuthorizationClauses(nestedContext),
             ...this.getSourceAuthorizationClauses(context, "BEFORE"),
             ...mutationSubqueries,
             deleteClause,
+            ...(guard ? validateOrDefer(guard, context) : []),
             ...afterFilterSubqueries,
             ...this.getAuthorizationClausesAfter(nestedContext),
             ...this.getSourceAuthorizationClauses(context, "AFTER")

@@ -230,7 +230,12 @@ function makeUpdateFieldInputTypeFields({
 }): InputTypeComposerFieldConfigMapDefinition {
     const fields = {};
 
-    const connectFieldInputType = withConnectFieldInputType({ relationshipAdapter, ifUnionMemberEntity, composer });
+    const connectFieldInputType = withConnectFieldInputType({
+        relationshipAdapter,
+        ifUnionMemberEntity,
+        composer,
+        allowToOne: Boolean(features?.libraryEnforcement?.toOneRelationshipMutations),
+    });
     if (connectFieldInputType) {
         fields["connect"] = {
             type: relationshipAdapter.isList ? connectFieldInputType.NonNull.List : connectFieldInputType,

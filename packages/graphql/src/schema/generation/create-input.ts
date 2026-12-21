@@ -26,10 +26,7 @@ export function withCreateInputType({
     composer,
 }: {
     entityAdapter:
-        | ConcreteEntityAdapter
-        | InterfaceEntityAdapter
-        | RelationshipAdapter
-        | RelationshipDeclarationAdapter;
+        ConcreteEntityAdapter | InterfaceEntityAdapter | RelationshipAdapter | RelationshipDeclarationAdapter;
     userDefinedFieldDirectives: Map<string, DirectiveNode[]>;
     composer: SchemaComposer;
 }): InputTypeComposer {
@@ -140,7 +137,7 @@ function makeRelationshipsInputType({
             features,
         });
     } else {
-        return withFieldInputType({ relationshipAdapter, composer, userDefinedFieldDirectives });
+        return withFieldInputType({ relationshipAdapter, composer, userDefinedFieldDirectives, features });
     }
 }
 
@@ -216,11 +213,13 @@ export function withFieldInputType({
     composer,
     userDefinedFieldDirectives,
     ifUnionMemberEntity,
+    features,
 }: {
     relationshipAdapter: RelationshipAdapter | RelationshipDeclarationAdapter;
     composer: SchemaComposer;
     userDefinedFieldDirectives: Map<string, DirectiveNode[]>;
     ifUnionMemberEntity?: ConcreteEntityAdapter;
+    features?: Neo4jFeaturesSettings;
 }): InputTypeComposer | undefined {
     const typeName = relationshipAdapter.operations.getFieldInputTypeName(ifUnionMemberEntity);
     if (composer.has(typeName)) {
@@ -234,6 +233,7 @@ export function withFieldInputType({
         composer,
         userDefinedFieldDirectives,
         ifUnionMemberEntity,
+        features,
     });
     if (!Object.keys(fields).length) {
         return;
@@ -250,11 +250,13 @@ function makeFieldInputTypeFields({
     composer,
     userDefinedFieldDirectives,
     ifUnionMemberEntity,
+    features,
 }: {
     relationshipAdapter: RelationshipAdapter | RelationshipDeclarationAdapter;
     composer: SchemaComposer;
     userDefinedFieldDirectives: Map<string, DirectiveNode[]>;
     ifUnionMemberEntity?: ConcreteEntityAdapter;
+    features?: Neo4jFeaturesSettings;
 }): InputTypeComposerFieldConfigMapDefinition {
     const fields = {};
 
@@ -262,6 +264,7 @@ function makeFieldInputTypeFields({
         relationshipAdapter,
         ifUnionMemberEntity,
         composer,
+        allowToOne: Boolean(features?.libraryEnforcement?.toOneRelationshipMutations),
     });
     if (connectFieldInputType) {
         fields["connect"] = {

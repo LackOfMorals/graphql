@@ -329,7 +329,8 @@ function createRelationshipFieldsForTarget({
         features,
     });
 
-    if (relationshipAdapter.isList) {
+    const allowToOne = Boolean(features?.libraryEnforcement?.toOneRelationshipMutations);
+    if (relationshipAdapter.isList || allowToOne) {
         withRelationInputType({
             relationshipAdapter,
             composer,
@@ -341,6 +342,7 @@ function createRelationshipFieldsForTarget({
             relationshipAdapter,
             composer,
             deprecatedDirectives,
+            allowToOne,
         });
 
         augmentDisconnectInputTypeWithDisconnectFieldInput({

@@ -409,13 +409,14 @@ function generateRelationshipField(
     const relatedEntityName = fieldTypeMeta.name;
     const relatedToEntity = schema.getEntity(relatedEntityName);
     if (!relatedToEntity) throw new Error(`Entity ${relatedEntityName} Not Found`);
-    const { type, direction, properties, queryDirection, nestedOperations, aggregate } = parseArguments<{
+    const { type, direction, properties, queryDirection, nestedOperations, aggregate, required } = parseArguments<{
         type: string;
         direction: RelationshipDirection;
         properties: unknown;
         queryDirection: QueryDirection;
         nestedOperations: NestedOperation[];
         aggregate: boolean;
+        required: boolean;
     }>(relationshipDirective, relationshipUsage);
 
     let attributes: Attribute[] = [];
@@ -451,6 +452,7 @@ function generateRelationshipField(
         queryDirection,
         nestedOperations,
         aggregate,
+        required,
         isNullable: !fieldTypeMeta.required,
         description: field.description?.value,
         annotations: annotations,
@@ -515,7 +517,13 @@ function generateConcreteEntity(
         if (isRelationshipAttribute) {
             return;
         }
-        return parseAttribute(fieldDefinition, definitionCollection, definition.fields, userDefinedCustomResolvers, definition.name.value);
+        return parseAttribute(
+            fieldDefinition,
+            definitionCollection,
+            definition.fields,
+            userDefinedCustomResolvers,
+            definition.name.value
+        );
     });
 
     // schema configuration directives are propagated onto concrete entities

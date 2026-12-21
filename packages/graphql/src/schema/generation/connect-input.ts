@@ -40,10 +40,12 @@ export function augmentConnectInputTypeWithConnectFieldInput({
     relationshipAdapter,
     composer,
     deprecatedDirectives,
+    allowToOne = false,
 }: {
     relationshipAdapter: RelationshipAdapter | RelationshipDeclarationAdapter;
     composer: SchemaComposer;
     deprecatedDirectives: Directive[];
+    allowToOne?: boolean;
 }) {
     if (relationshipAdapter.source instanceof UnionEntityAdapter) {
         throw new Error("Unexpected union source");
@@ -52,6 +54,7 @@ export function augmentConnectInputTypeWithConnectFieldInput({
         relationshipAdapter,
         composer,
         deprecatedDirectives,
+        allowToOne,
     });
     if (!connectFieldInput) {
         return;
@@ -75,15 +78,17 @@ function makeConnectInputType({
     relationshipAdapter,
     composer,
     deprecatedDirectives,
+    allowToOne,
 }: {
     relationshipAdapter: RelationshipAdapter | RelationshipDeclarationAdapter;
     composer: SchemaComposer;
     deprecatedDirectives: Directive[];
+    allowToOne: boolean;
 }): InputTypeComposer | undefined {
     if (relationshipAdapter.target instanceof UnionEntityAdapter) {
         return withUnionConnectInputType({ relationshipAdapter, composer, deprecatedDirectives });
     }
-    return withConnectFieldInputType({ relationshipAdapter, composer });
+    return withConnectFieldInputType({ relationshipAdapter, composer, allowToOne });
 }
 function makeConnectInputTypeRelationshipField({
     relationshipAdapter,
@@ -170,10 +175,13 @@ export function withConnectFieldInputType({
     relationshipAdapter,
     composer,
     ifUnionMemberEntity,
+    allowToOne = false,
 }: {
     relationshipAdapter: RelationshipAdapter | RelationshipDeclarationAdapter;
     composer: SchemaComposer;
     ifUnionMemberEntity?: ConcreteEntityAdapter;
+    /** Opt-in: generate connect input for non-list (to-one) relationships. */
+    allowToOne?: boolean;
 }): InputTypeComposer | undefined {
     const typeName = relationshipAdapter.operations.getConnectFieldInputTypeName(ifUnionMemberEntity);
     if (!relationshipAdapter.nestedOperations.has(RelationshipNestedOperationsOption.CONNECT)) {
@@ -184,7 +192,7 @@ export function withConnectFieldInputType({
     }
 
     const fields = makeConnectFieldInputTypeFields({ relationshipAdapter, composer, ifUnionMemberEntity });
-    if (!relationshipAdapter.isList) {
+    if (!relationshipAdapter.isList && !allowToOne) {
         return undefined;
     }
 

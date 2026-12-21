@@ -11,6 +11,13 @@ type Scope = Map<string, Cypher.Variable>;
 export class QueryASTEnv {
     private scopes = new Map<Cypher.Node | Cypher.Relationship, Scope>();
     public topLevelOperationName: "READ" | "CREATE" | "UPDATE" | "DELETE" = "READ";
+    /** Nodes that a delete mutation removes after its nested deletes ran (the ancestors of the nested delete being transpiled). */
+    public pendingDeletes: Cypher.Node[] = [];
+    /**
+     * Opt-in library-side guard: validations collected while an update's nested connect/disconnect operations are
+     * transpiled, so they run once at the end of the mutation instead of after each operation.
+     */
+    public deferredGuards: { source: Cypher.Node; validations: Map<string, Cypher.Clause> } | undefined;
 
     public getScope(element: Cypher.Node | Cypher.Relationship): Scope {
         const scope = this.scopes.get(element);

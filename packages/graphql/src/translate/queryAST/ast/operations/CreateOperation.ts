@@ -9,6 +9,12 @@ import type { RelationshipAdapter } from "../../../../schema-model/relationship/
 import { filterTruthy } from "../../../../utils/utils";
 import { checkEntityAuthentication } from "../../../authorization/check-authentication";
 import { getEntityLabels } from "../../utils/create-node-from-entity";
+import { isConcreteEntity } from "../../utils/is-concrete-entity";
+import {
+    createRelationshipGuard,
+    createRequiredRelationshipValidations,
+    validateOrDefer,
+} from "../../utils/relationship-guard";
 import type { QueryASTContext } from "../QueryASTContext";
 import type { QueryASTNode } from "../QueryASTNode";
 import type { OperationField } from "../fields/OperationField";
@@ -95,6 +101,7 @@ export class CreateOperation extends MutationOperation {
         if (!context.hasTarget()) {
             throw new Error("No parent node found!");
         }
+        const isUnderUpdate = context.env.topLevelOperationName === "UPDATE";
         context.env.topLevelOperationName = "CREATE";
 
         const { nestedContext } = this.selectionPattern.apply(context);
@@ -147,10 +154,29 @@ export class CreateOperation extends MutationOperation {
             createClause.set(...setParams);
         }
 
+        // Opt-in library-side guard: a nested create under an update adds an edge to the existing parent node.
+        // Lock the parent before the write; validate at the end of the update (see `validateOrDefer`).
+        const guard =
+            this.relationship && isUnderUpdate && isConcreteEntity(this.relationship.source)
+                ? createRelationshipGuard({
+                      source: context.target,
+                      relationship: this.relationship,
+                      neo4jGraphQLContext: context.neo4jGraphQLContext,
+                      effect: "adds-edges",
+                  })
+                : undefined;
+
         const clauses = Cypher.utils.concat(
+            ...(guard ? [guard.lock] : []),
             createClause,
             mergeClause,
-            ...mutationSubqueries.map((sq) => Cypher.utils.concat(new Cypher.With("*"), sq))
+            ...mutationSubqueries.map((sq) => Cypher.utils.concat(new Cypher.With("*"), sq)),
+            ...(guard ? validateOrDefer(guard, context) : []),
+            ...createRequiredRelationshipValidations({
+                target: nestedContext.target,
+                entity: this.target,
+                neo4jGraphQLContext: context.neo4jGraphQLContext,
+            })
         );
 
         return { projectionExpr: nestedContext.target, clauses: [clauses] };

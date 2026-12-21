@@ -30,6 +30,7 @@ export class RelationshipAdapter {
     public readonly queryDirection: QueryDirection;
     public readonly nestedOperations: Set<NestedOperation>;
     public readonly aggregate: boolean;
+    public readonly required: boolean;
     public readonly isNullable: boolean;
     public readonly description?: string;
     public readonly propertiesTypeName: string | undefined;
@@ -59,6 +60,7 @@ export class RelationshipAdapter {
             queryDirection,
             nestedOperations,
             aggregate,
+            required,
             isNullable,
             description,
             annotations,
@@ -79,6 +81,7 @@ export class RelationshipAdapter {
         this.queryDirection = queryDirection;
         this.nestedOperations = new Set(nestedOperations);
         this.aggregate = aggregate;
+        this.required = required;
         this.isNullable = isNullable;
         this.rawEntity = target;
         this.initAttributes(attributes);

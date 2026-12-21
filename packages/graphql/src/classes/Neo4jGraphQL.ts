@@ -35,6 +35,7 @@ import { getNeo4jDatabaseInfo } from "./Neo4jDatabaseInfo";
 import { Neo4jGraphQLAuthorization } from "./authorization/Neo4jGraphQLAuthorization";
 import { Neo4jGraphQLSubscriptionsCDCEngine } from "./subscription/Neo4jGraphQLSubscriptionsCDCEngine";
 import { assertIndexesAndConstraints } from "./utils/asserts-indexes-and-constraints";
+import { type ValidateDataResult, validateData } from "./utils/validate-data";
 import { generateResolverComposition } from "./utils/generate-resolvers-composition";
 import checkNeo4jCompat from "./utils/verify-database";
 
@@ -179,6 +180,46 @@ class Neo4jGraphQL {
             driver: neo4jDriver,
             sessionConfig,
             schemaModel: this.schemaModel,
+        });
+    }
+
+    /**
+     * EXPERIMENTAL. Read-only audit of existing data against the relationship rules in the schema: to-one fields have at
+     * most one edge, and `@relationship(required: true)` relationships have at least one (exactly one for to-one).
+     * Does not need the `libraryEnforcement` flags, so it can be run before enabling them.
+     * Requires `await .getSchema()` first. Returns the violations instead of throwing.
+     */
+    public async validateData({
+        driver,
+        sessionConfig,
+        sampleSize,
+    }: {
+        driver?: Driver;
+        sessionConfig?: Neo4jGraphQLSessionConfig;
+        /** How many offending node ids to return per relationship field. Default 10. */
+        sampleSize?: number;
+    } = {}): Promise<ValidateDataResult> {
+        if (!(this.executableSchema || this.subgraphSchema)) {
+            throw new Error("You must await `.getSchema()` before `.validateData()`");
+        }
+
+        await (this.executableSchema || this.subgraphSchema);
+
+        const neo4jDriver = driver || this.driver;
+
+        if (!neo4jDriver) {
+            throw new Error("neo4j-driver Driver missing");
+        }
+
+        if (!this.schemaModel) {
+            throw new Error("Schema Model is not defined");
+        }
+
+        return validateData({
+            driver: neo4jDriver,
+            sessionConfig,
+            schemaModel: this.schemaModel,
+            sampleSize,
         });
     }
 

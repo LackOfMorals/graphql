@@ -24,6 +24,10 @@ describe("auth/allow", () => {
         }
     });
 
+    beforeEach((context) => {
+        context.skip(!cdcEnabled, "CDC is not available on the test database");
+    });
+
     beforeEach(() => {
         userType = testHelper.createUniqueType("User");
         postType = testHelper.createUniqueType("Post");
@@ -38,10 +42,6 @@ describe("auth/allow", () => {
 
     describe("read", () => {
         test("should throw forbidden when reading a node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${userType.name} @node {
                     id: ID
@@ -84,10 +84,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw forbidden when reading a property with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${userType.name} @node {
                     id: ID
@@ -132,10 +128,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw forbidden when reading a nested property with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     id: ID
@@ -191,10 +183,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw forbidden when reading a nested property with invalid allow (using connections)", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     id: ID
@@ -254,10 +242,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw forbidden when reading a node with invalid allow (across a single relationship)", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     content: String
@@ -315,10 +299,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw forbidden when reading a node with invalid allow (across a single relationship)(using connections)", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     content: String
@@ -380,10 +360,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw forbidden when reading a node with invalid allow (across multi relationship)", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${commentType.name}  @node {
                     id: ID
@@ -457,10 +433,6 @@ describe("auth/allow", () => {
 
     describe("update", () => {
         test("should throw Forbidden when editing a node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${userType.name}  @node {
                     id: ID
@@ -506,10 +478,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw Forbidden when editing a property with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${userType.name} @node {
                     id: ID
@@ -557,10 +525,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw Forbidden when editing a nested node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     id: ID
@@ -618,10 +582,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw Forbidden when editing a nested node property with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     id: ID
@@ -683,10 +643,6 @@ describe("auth/allow", () => {
 
     describe("delete", () => {
         test("should throw Forbidden when deleting a node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${userType.name} @node {
                     id: ID
@@ -731,10 +687,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw Forbidden when deleting a nested node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${userType.name} @node {
                     id: ID
@@ -801,10 +753,6 @@ describe("auth/allow", () => {
 
     describe("disconnect", () => {
         test("should throw Forbidden when disconnecting a node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     id: ID
@@ -862,10 +810,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw Forbidden when disconnecting a nested node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${commentType.name} @node {
                     id: ID
@@ -948,10 +892,6 @@ describe("auth/allow", () => {
 
     describe("connect", () => {
         test("should throw Forbidden when connecting a node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${postType.name} @node {
                     id: ID
@@ -1010,10 +950,6 @@ describe("auth/allow", () => {
         });
 
         test("should throw Forbidden when connecting a nested node with invalid allow", async () => {
-            if (!cdcEnabled) {
-                console.log("CDC NOT AVAILABLE - SKIPPING");
-                return;
-            }
             const typeDefs = `
                 type ${commentType.name} @node {
                     id: ID

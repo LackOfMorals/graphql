@@ -27,6 +27,10 @@ describe("Delete using top level aggregate where - subscriptions enabled", () =>
         cdcEnabled = await testHelper.assertCDCEnabled();
     });
 
+    beforeEach((context) => {
+        context.skip(!cdcEnabled, "CDC is not available on the test database");
+    });
+
     beforeEach(async () => {
         userType = testHelper.createUniqueType("User");
         postType = testHelper.createUniqueType("Post");
@@ -68,10 +72,6 @@ describe("Delete using top level aggregate where - subscriptions enabled", () =>
     });
 
     test("Implicit AND", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const query = `
             mutation {
                 ${postType.operations.delete}(where: { 
@@ -98,10 +98,6 @@ describe("Delete using top level aggregate where - subscriptions enabled", () =>
     });
 
     test("Top-level OR", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const query = `
             mutation {
                 ${postType.operations.delete}(where: { 
@@ -132,10 +128,6 @@ describe("Delete using top level aggregate where - subscriptions enabled", () =>
     });
 
     test("Top-level AND", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const query = `
             mutation {
                 ${postType.operations.delete}(where: { 

@@ -35,6 +35,7 @@ describe("aggregations-top_level-datetime", () => {
         });
 
         const minDate = new Date();
+        minDate.setDate(minDate.getDate() - 1);
 
         await testHelper.executeCypher(
             `
@@ -87,6 +88,7 @@ describe("aggregations-top_level-datetime", () => {
         });
 
         const minDate = new Date();
+        minDate.setDate(minDate.getDate() - 1);
 
         const maxDate = new Date();
         maxDate.setDate(maxDate.getDate() + 1);
@@ -142,6 +144,7 @@ describe("aggregations-top_level-datetime", () => {
         });
 
         const minDate = new Date();
+        minDate.setDate(minDate.getDate() - 1);
 
         const maxDate = new Date();
         maxDate.setDate(maxDate.getDate() + 1);

@@ -22,6 +22,10 @@ describe("https://github.com/neo4j/graphql/issues/440", () => {
         }
     });
 
+    beforeEach((context) => {
+        context.skip(!cdcEnabled, "CDC is not available on the test database");
+    });
+
     beforeEach(() => {
         Video = testHelper.createUniqueType("Video");
         Category = testHelper.createUniqueType("Category");
@@ -46,10 +50,6 @@ describe("https://github.com/neo4j/graphql/issues/440", () => {
     });
 
     test("should be able to disconnect 2 nodes while creating one in the same mutation", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const neoSchema = await testHelper.initNeo4jGraphQL({ typeDefs });
         const videoID = generate({ charset: "alphabetic" });
         const catIDs = Array(3)
@@ -111,10 +111,6 @@ describe("https://github.com/neo4j/graphql/issues/440", () => {
     });
 
     test("should be able to delete 2 nodes while creating one in the same mutation", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const neoSchema = await testHelper.initNeo4jGraphQL({ typeDefs });
         const videoID = generate({ charset: "alphabetic" });
         const catIDs = Array(3)
@@ -176,10 +172,6 @@ describe("https://github.com/neo4j/graphql/issues/440", () => {
     });
 
     test("should be able to delete 2 nodes while creating one in the same mutation - with subscriptions", async () => {
-        if (!cdcEnabled) {
-            console.log("CDC NOT AVAILABLE - SKIPPING");
-            return;
-        }
         const neoSchema = await testHelper.initNeo4jGraphQL({
             typeDefs,
             features: {

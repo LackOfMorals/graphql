@@ -115,14 +115,26 @@ export class TestHelper {
         return this.neo4jGraphQL;
     }
 
+    /**
+     * Enables CDC on the test database where the server supports it, and returns whether it is on.
+     *
+     * - Community has no CDC: returns false. Tests then skip, reported as skipped, with
+     *   `beforeEach((context) => { context.skip(!cdcEnabled, "...") })`.
+     * - Aura: CDC is configured on the instance, so this only reports it.
+     * - Self-managed Enterprise always supports CDC: if it is still off after enabling it, this throws, so a broken
+     *   test database fails the run instead of skipping every CDC test.
+     */
     public async assertCDCEnabled(): Promise<boolean> {
         if (!this.cdc) {
             throw new Error(
-                "CDC is note enable in test helper. Did you forget to set cdc:true or used assertCDCEnabled by mistake?"
+                "CDC is not enabled in the test helper. Did you forget to set cdc: true, or call assertCDCEnabled by mistake?"
             );
         }
 
         const dbInfo = await this.getDatabaseInfo();
+        if (dbInfo.edition === "community") {
+            return false;
+        }
         if (!dbInfo.isAura()) {
             await this.executeCypher(`ALTER DATABASE ${this.database} SET OPTION txLogEnrichment "FULL"`);
         }
@@ -130,10 +142,17 @@ export class TestHelper {
         const result = await this.executeCypher(`
         SHOW DATABASES YIELD name, options
         WHERE name = "${this.database}"
-        RETURN coalesce(options.txLogEnrichment = "FULL", false) AS cdcEnabled
+        RETURN options.txLogEnrichment AS txLogEnrichment
         `);
+        const enabled = result.records[0]?.get("txLogEnrichment") === "FULL";
 
-        return result.records[0]?.get("cdcEnabled");
+        if (!enabled && !dbInfo.isAura()) {
+            throw new Error(
+                `CDC is still off on database "${this.database}" after enabling it (Neo4j ${dbInfo.toString()} Enterprise)`
+            );
+        }
+
+        return enabled;
     }
 
     public createUniqueType(type: string): UniqueType {

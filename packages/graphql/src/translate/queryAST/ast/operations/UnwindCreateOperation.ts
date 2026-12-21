@@ -7,6 +7,7 @@ import Cypher from "@neo4j/cypher-builder";
 import type { ConcreteEntityAdapter } from "../../../../schema-model/entity/model-adapters/ConcreteEntityAdapter";
 import { RelationshipAdapter } from "../../../../schema-model/relationship/model-adapters/RelationshipAdapter";
 import { checkEntityAuthentication } from "../../../authorization/check-authentication";
+import { createRequiredRelationshipValidations } from "../../utils/relationship-guard";
 import { getEntityLabels } from "../../utils/create-node-from-entity";
 import { assertIsConcreteEntity } from "../../utils/is-concrete-entity";
 import { QueryASTContext } from "../QueryASTContext";
@@ -123,7 +124,12 @@ export class UnwindCreateOperation extends MutationOperation {
             createClause,
             mergeClause,
             ...nestedSubqueries,
-            ...authorizationClauses
+            ...authorizationClauses,
+            ...createRequiredRelationshipValidations({
+                target: nestedContext.target,
+                entity: target,
+                neo4jGraphQLContext: context.neo4jGraphQLContext,
+            })
         );
 
         let subQueryClause: Cypher.Clause;

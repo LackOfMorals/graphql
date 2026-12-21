@@ -9,6 +9,7 @@ import type { RelationshipAdapter } from "../../../../schema-model/relationship/
 import { filterTruthy } from "../../../../utils/utils";
 import { checkEntityAuthentication } from "../../../authorization/check-authentication";
 import { getEntityLabels } from "../../utils/create-node-from-entity";
+import { createRelationshipGuard, validateOrDefer } from "../../utils/relationship-guard";
 import { isConcreteEntity } from "../../utils/is-concrete-entity";
 import { wrapAuthFiltersInCypherCalls, wrapSubqueriesInCypherCalls } from "../../utils/wrap-subquery-in-calls";
 import type { QueryASTContext } from "../QueryASTContext";
@@ -178,11 +179,24 @@ export class ConnectOperation extends MutationOperation {
             return input.getSubqueries(connectContext);
         });
 
+        // Opt-in library-side cardinality guard: lock the source before the write, validate after it.
+        const guard =
+            context.hasTarget() && isConcreteEntity(this.relationship.source)
+                ? createRelationshipGuard({
+                      source: context.target,
+                      relationship: this.relationship,
+                      neo4jGraphQLContext: context.neo4jGraphQLContext,
+                      effect: "adds-edges",
+                  })
+                : undefined;
+
         const clauses = Cypher.utils.concat(
             matchClause,
             ...this.getAuthorizationClauses(nestedContext), // THESE ARE "BEFORE" AUTH
             ...mutationSubqueries,
+            ...(guard ? [new Cypher.With("*"), guard.lock] : []),
             connectClause,
+            ...(guard ? validateOrDefer(guard, context) : []),
             ...afterFilterSubqueries,
             ...this.getAuthorizationClausesAfter(nestedContext), // THESE ARE "AFTER" AUTH
             ...this.getSourceAuthorizationClausesAfter(context) // ONLY RUN "AFTER" AUTH ON THE SOURCE NODE

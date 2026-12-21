@@ -263,6 +263,16 @@ export type Neo4jFeaturesSettings = {
     populatedBy?: Neo4jPopulatedBySettings;
     authorization?: Neo4jAuthorizationSettings;
     subscriptions?: boolean | Neo4jGraphQLSubscriptionsCDCEngine;
+    /**
+     * EXPERIMENTAL, opt-in. Enforce schema rules in the library instead of relying on database constraints.
+     * Requires APOC Core (`apoc.lock.nodes`, `apoc.util.validate`).
+     */
+    libraryEnforcement?: {
+        /** Guard to-one and required relationship cardinality with a lock, write and validate. */
+        relationshipCardinality?: boolean;
+        /** Generate connect, update and disconnect nested operations for to-one (non-list) relationships. */
+        toOneRelationshipMutations?: boolean;
+    };
     /** If set to `true`, removes `@neo4j/graphql` fields that are marked as deprecated to reduce schema size.
      *
      * NOTE: this will not remove user defined deprecated fields

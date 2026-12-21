@@ -50,6 +50,12 @@ export const relationshipDirective = new GraphQLDirective({
             defaultValue: defaultNestedOperations,
             description: "Prevent all but these operations from being generated for this relationship",
         },
+        required: {
+            type: GraphQLBoolean,
+            defaultValue: false,
+            description:
+                "Library-enforced (opt-in via features.libraryEnforcement.relationshipCardinality): a to-one relationship must have exactly one edge, a list relationship at least one.",
+        },
         aggregate: {
             type: GraphQLBoolean,
             defaultValue: true,

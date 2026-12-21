@@ -7,6 +7,8 @@ import Cypher from "@neo4j/cypher-builder";
 import type { ConcreteEntityAdapter } from "../../../../schema-model/entity/model-adapters/ConcreteEntityAdapter";
 import type { InterfaceEntityAdapter } from "../../../../schema-model/entity/model-adapters/InterfaceEntityAdapter";
 import { filterTruthy } from "../../../../utils/utils";
+import { isConcreteEntity } from "../../utils/is-concrete-entity";
+import { createDeleteGuard, itemAt } from "../../utils/relationship-guard";
 import { wrapSubqueriesInCypherCalls } from "../../utils/wrap-subquery-in-calls";
 import type { QueryASTContext } from "../QueryASTContext";
 import type { QueryASTNode } from "../QueryASTNode";
@@ -86,7 +88,32 @@ export class DeleteOperation extends MutationOperation {
         if (nestedOperations.length) {
             statements.push(new Cypher.With("*"), ...nestedOperations);
         }
+        // Opt-in library-side guard: lock nodes that require a relationship to the deleted node, validate afterwards.
+        const guard = isConcreteEntity(this.target)
+            ? createDeleteGuard({
+                  deleted: context.target,
+                  entity: this.target,
+                  neo4jGraphQLContext: context.neo4jGraphQLContext,
+              })
+            : undefined;
+        if (guard) {
+            statements.push(new Cypher.With("*"), ...guard.capture);
+        }
         statements = this.appendDeleteClause(statements, context);
+        if (guard) {
+            const affectedLists = guard.affectedVars.map(() => new Cypher.Variable());
+            const deletedList = new Cypher.Variable();
+            statements.push(
+                new Cypher.With(
+                    ...guard.affectedVars.map((v, i): [Cypher.Expr, Cypher.Variable] => [
+                        Cypher.collect(v),
+                        itemAt(affectedLists, i),
+                    ]),
+                    [Cypher.collect(context.target), deletedList]
+                ),
+                ...guard.validate({ affectedLists, deletedList, alsoDeleted: [] })
+            );
+        }
         const ret = Cypher.utils.concat(...statements);
 
         return { clauses: [ret], projectionExpr: context.target };
@@ -110,7 +137,20 @@ export class DeleteOperation extends MutationOperation {
         const validations = this.getValidations(context);
         const collect = Cypher.collect(context.target).distinct();
         const deleteVar = new Cypher.Variable();
-        const withBeforeDeleteBlock = new Cypher.With(context.relationship, [collect, deleteVar]);
+
+        // Opt-in library-side guard: lock nodes that require a relationship to the deleted nodes, validate afterwards.
+        const guard = isConcreteEntity(this.target)
+            ? createDeleteGuard({
+                  deleted: context.target,
+                  entity: this.target,
+                  neo4jGraphQLContext: context.neo4jGraphQLContext,
+              })
+            : undefined;
+        const guardCarry = (guard?.affectedVars ?? []).map((v): [Cypher.Expr, Cypher.Variable] => [
+            Cypher.collect(v),
+            new Cypher.Variable(),
+        ]);
+        const withBeforeDeleteBlock = new Cypher.With(context.relationship, [collect, deleteVar], ...guardCarry);
 
         const unwindDeleteVar = new Cypher.Variable();
         const deleteClause = new Cypher.Unwind([deleteVar, unwindDeleteVar]).detachDelete(unwindDeleteVar);
@@ -126,7 +166,25 @@ export class DeleteOperation extends MutationOperation {
         if (nestedOperations.length) {
             statements.push(new Cypher.With("*"), ...nestedOperations);
         }
+        if (guard) {
+            statements.push(new Cypher.With("*"), ...guard.capture);
+        }
         statements.push(withBeforeDeleteBlock, deleteBlock);
+        if (guard) {
+            // Aggregate over every row so all deletes are done before validating.
+            const affectedLists = guardCarry.map(() => new Cypher.Variable());
+            const deletedList = new Cypher.Variable();
+            statements.push(
+                new Cypher.With(
+                    ...guardCarry.map(([, carried], i): [Cypher.Expr, Cypher.Variable] => [
+                        Cypher.collect(carried),
+                        itemAt(affectedLists, i),
+                    ]),
+                    [Cypher.collect(deleteVar), deletedList]
+                ),
+                ...guard.validate({ affectedLists, deletedList, alsoDeleted: [...context.env.pendingDeletes] })
+            );
+        }
         const ret = Cypher.utils.concat(...statements);
         return { clauses: [ret], projectionExpr: Cypher.Null };
     }
@@ -176,9 +234,15 @@ export class DeleteOperation extends MutationOperation {
 
     private getNestedDeleteSubQueries(context: QueryASTContext): Cypher.Call[] {
         const nestedOperations: Cypher.Call[] = [];
-        for (const nestedDeleteOperation of this.nestedOperations) {
-            const { clauses } = nestedDeleteOperation.transpile(context);
-            nestedOperations.push(...clauses.map((c) => new Cypher.Call(c, "*")));
+        // This node is deleted after its nested deletes run, so the library-side guard must not treat it as a survivor.
+        context.env.pendingDeletes.push(context.target!);
+        try {
+            for (const nestedDeleteOperation of this.nestedOperations) {
+                const { clauses } = nestedDeleteOperation.transpile(context);
+                nestedOperations.push(...clauses.map((c) => new Cypher.Call(c, "*")));
+            }
+        } finally {
+            context.env.pendingDeletes.pop();
         }
         return nestedOperations;
     }

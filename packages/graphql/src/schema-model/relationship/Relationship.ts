@@ -28,6 +28,7 @@ export class Relationship {
     public readonly queryDirection: QueryDirection;
     public readonly nestedOperations: NestedOperation[];
     public readonly aggregate: boolean;
+    public readonly required: boolean;
     public readonly isNullable: boolean;
     public readonly description?: string;
     public readonly annotations: Partial<Annotations>;
@@ -48,6 +49,7 @@ export class Relationship {
         queryDirection,
         nestedOperations,
         aggregate,
+        required = false,
         isNullable,
         description,
         annotations = {},
@@ -67,6 +69,7 @@ export class Relationship {
         queryDirection: QueryDirection;
         nestedOperations: NestedOperation[];
         aggregate: boolean;
+        required?: boolean;
         isNullable: boolean;
         description?: string;
         annotations?: Partial<Annotations>;
@@ -85,6 +88,7 @@ export class Relationship {
         this.queryDirection = queryDirection;
         this.nestedOperations = nestedOperations;
         this.aggregate = aggregate;
+        this.required = required;
         this.isNullable = isNullable;
         this.description = description;
         this.annotations = annotations;

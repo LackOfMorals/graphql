@@ -20,6 +20,10 @@ export const apocWrapper = {
     ): Cypher.VoidProcedure {
         return new Cypher.VoidProcedure("apoc.util.validate", [predicate, new Cypher.Literal(message), params]);
     },
+    /** Takes write locks on the given nodes in a single call, without modifying them. Pass nodes in a fixed order. */
+    lockNodes(nodes: Cypher.Expr): Cypher.VoidProcedure {
+        return new Cypher.VoidProcedure("apoc.lock.nodes", [nodes]);
+    },
     convertFormat(temporalParam: Cypher.Expr, currentFormat: string, convertTo = "yyyy-MM-dd"): Cypher.Function {
         return new Cypher.Function("apoc.date.convertFormat", [
             Cypher.toString(temporalParam), // NOTE: should this be `toString` by default?

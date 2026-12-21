@@ -227,7 +227,7 @@ export class UpdateFactory {
                     }
 
                     entityAndNodeInput.forEach(([nestedEntity, operations]) => {
-                        operations.forEach((operationInput: Record<string, any>) => {
+                        asArray(operations).forEach((operationInput: Record<string, any>) => {
                             const nestedUpdateInput = operationInput.update;
                             if (nestedUpdateInput) {
                                 asArray(nestedUpdateInput).forEach((nestedUpdateInputItem) => {

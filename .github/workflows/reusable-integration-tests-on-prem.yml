@@ -21,11 +21,11 @@ jobs:
             { package: "graphql", shard: 3/4, coverage_name: 5 },
             { package: "graphql", shard: 4/4, coverage_name: 6 },
           ]
+        # The supported floor is Neo4j 2026.11 (ADR-0001)
         version:
           [
-            { neo4j: "5-enterprise", graphql: "^15.0.0", coverage_path: 15 },
-            { neo4j: "5-enterprise", graphql: "^16.0.0", coverage_path: 16 },
-            { neo4j: "2025-enterprise", graphql: "^16.0.0", coverage_path: 16 },
+            { neo4j: "2026.11-enterprise", graphql: "^15.0.0", coverage_path: 15 },
+            { neo4j: "2026.11-enterprise", graphql: "^16.0.0", coverage_path: 16 },
           ]
 
     runs-on: ubuntu-latest

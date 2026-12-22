@@ -127,7 +127,10 @@ describe("Relationship Properties Cypher", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  CALL (this) {
+                    MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  }
+                  RETURN count
                 }
                 WITH count AS this1
                 RETURN this1 AS var2

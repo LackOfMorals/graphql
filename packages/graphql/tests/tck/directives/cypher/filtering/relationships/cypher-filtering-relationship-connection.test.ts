@@ -58,7 +58,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -132,7 +135,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -206,7 +212,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -280,7 +289,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -354,7 +366,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -430,7 +445,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -531,7 +549,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -540,7 +561,10 @@ describe("Connection API - cypher directive filtering - Relationship", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)-[:IN_GENRE]->(g:Genre)
+                CALL (this) {
+                  MATCH (this)-[:IN_GENRE]->(g:Genre)
+                  RETURN g
+                }
                 RETURN g
               }
               WITH g AS this3

@@ -64,17 +64,16 @@ export function buildCypherStatementCheck(site: CypherStatementSite): string {
     const returnAll = new Cypher.Return("*");
 
     if (site.target === "root") {
-        return Cypher.utils.concat(new Cypher.Call(statement), returnAll).build().cypher;
+        return Cypher.utils.concat(new Cypher.Call(statement, []), returnAll).build().cypher;
     }
 
-    // Named `this`, as at the top level, so `CALL (this)` also brings `this` into every UNION branch of the statement
+    // The translator runs a statement as `CALL (this) { <statement> }`, with its parent named `this`
     const target = site.target === "node" ? new Cypher.NamedNode("this") : new Cypher.NamedRelationship("this");
     const pattern =
         target instanceof Cypher.Node
             ? new Cypher.Pattern(target)
             : new Cypher.Pattern(new Cypher.Node()).related(target).to(new Cypher.Node());
-    const aliasTargetToThis = new Cypher.With([target, new Cypher.NamedVariable("this")]);
-    const call = new Cypher.Call(Cypher.utils.concat(aliasTargetToThis, statement), [target]);
+    const call = new Cypher.Call(statement, [target]);
 
     return Cypher.utils.concat(new Cypher.Match(pattern), call, returnAll).build().cypher;
 }

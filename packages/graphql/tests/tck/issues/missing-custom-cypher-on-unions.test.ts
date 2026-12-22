@@ -158,26 +158,29 @@ describe("Missing custom Cypher on unions", () => {
                 CALL (this5) {
                   CALL (this5) {
                     WITH this5 AS this
-                    MATCH p=(this)<-[:relatesToChild*..10]-(parent:HierarchicalRoot)
-                    WITH p, parent
-                    OPTIONAL MATCH (parent) - [:type] -> (parentType)
-                    WITH p, parent, parentType
-                    UNWIND nodes(p) as pathNode
-                    WITH pathNode, relationships(p) as rels, parent, parentType
-                    WITH pathNode, head([r in rels where endNode(r) = pathNode]) as relation, parent, parentType
-                    OPTIONAL MATCH (pathNode) - [:identifier] -> (pathNodeIdentifier)
-                    OPTIONAL MATCH (pathNode) - [:title] -> (pathNodeTitle)
-                    WITH pathNode, relation, parent, parentType, pathNodeIdentifier, collect({value: pathNodeTitle.value, language: pathNodeTitle.language}) as pathNodeTitles
-                    WITH {
-                    uri: pathNode.uri,
-                    identifier: pathNodeIdentifier.value,
-                    title: pathNodeTitles,
-                    hasSortKey: relation.hasSortKey,
-                    labels: labels(pathNode),
-                    partOf: parent.uri,
-                    partOfType: parentType.uri
-                    } AS obj
-                    RETURN DISTINCT obj as result
+                    CALL (this) {
+                      MATCH p=(this)<-[:relatesToChild*..10]-(parent:HierarchicalRoot)
+                      WITH p, parent
+                      OPTIONAL MATCH (parent) - [:type] -> (parentType)
+                      WITH p, parent, parentType
+                      UNWIND nodes(p) as pathNode
+                      WITH pathNode, relationships(p) as rels, parent, parentType
+                      WITH pathNode, head([r in rels where endNode(r) = pathNode]) as relation, parent, parentType
+                      OPTIONAL MATCH (pathNode) - [:identifier] -> (pathNodeIdentifier)
+                      OPTIONAL MATCH (pathNode) - [:title] -> (pathNodeTitle)
+                      WITH pathNode, relation, parent, parentType, pathNodeIdentifier, collect({value: pathNodeTitle.value, language: pathNodeTitle.language}) as pathNodeTitles
+                      WITH {
+                      uri: pathNode.uri,
+                      identifier: pathNodeIdentifier.value,
+                      title: pathNodeTitles,
+                      hasSortKey: relation.hasSortKey,
+                      labels: labels(pathNode),
+                      partOf: parent.uri,
+                      partOfType: parentType.uri
+                      } AS obj
+                      RETURN DISTINCT obj as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this6
                   WITH this6 { .hasSortKey, iri: this6.uri } AS this6

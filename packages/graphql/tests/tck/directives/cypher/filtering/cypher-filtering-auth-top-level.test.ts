@@ -57,14 +57,17 @@ describe("cypher directive filtering top level - Auth", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (m:Movie) RETURN m
             }
             WITH m AS this0
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this1
               RETURN this1 AS var2
@@ -134,14 +137,17 @@ describe("cypher directive filtering top level - Auth", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (m:Movie) RETURN m
             }
             WITH m AS this0
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this1
               RETURN this1 AS var2
@@ -149,7 +155,10 @@ describe("cypher directive filtering top level - Auth", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this3
               RETURN this3 AS var4
@@ -219,7 +228,7 @@ describe("cypher directive filtering top level - Auth", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (m:Movie) RETURN m
             }
             WITH m AS this0
@@ -287,7 +296,10 @@ describe("cypher directive filtering top level - Auth", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  RETURN \\"hello\\" AS s
+                  CALL (this) {
+                    RETURN \\"hello\\" AS s
+                  }
+                  RETURN s
                 }
                 WITH s AS this1
                 RETURN this1 AS var2
@@ -360,14 +372,17 @@ describe("cypher directive filtering top level - Auth", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (m:Movie) RETURN m
             }
             WITH m AS this0
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this1
               RETURN this1 AS var2
@@ -439,15 +454,18 @@ describe("cypher directive filtering top level - Auth", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (m:Movie) RETURN m
             }
             WITH m AS this0
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)
-                RETURN this.custom_field AS s
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field AS s
+                }
+                RETURN s
               }
               WITH s AS this1
               RETURN this1 AS var2

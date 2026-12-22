@@ -71,7 +71,10 @@ describe("cypher directive filtering - relationship auth filter", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -162,7 +165,10 @@ describe("cypher directive filtering - relationship auth filter", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -253,7 +259,10 @@ describe("cypher directive filtering - relationship auth filter", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1
@@ -345,7 +354,10 @@ describe("cypher directive filtering - relationship auth filter", () => {
             CALL (this0) {
               CALL (this0) {
                 WITH this0 AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this1

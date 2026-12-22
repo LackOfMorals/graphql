@@ -57,7 +57,10 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (m:Movie {title: NULL})
+                CALL (this) {
+                  MATCH (m:Movie {title: NULL})
+                  RETURN m
+                }
                 RETURN m
               }
               WITH m AS this0

@@ -71,8 +71,11 @@ describe("https://github.com/neo4j/graphql/issues/1566", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                Match(this)-[:COMMUNITY_CONTENTPIECE_HASCONTENTPIECES|:COMMUNITY_PROJECT_HASASSOCIATEDPROJECTS]-(pag)
-                   return pag SKIP ($param1 * $pageIndex) LIMIT $param1
+                CALL (this) {
+                  Match(this)-[:COMMUNITY_CONTENTPIECE_HASCONTENTPIECES|:COMMUNITY_PROJECT_HASASSOCIATEDPROJECTS]-(pag)
+                     return pag SKIP ($param1 * $pageIndex) LIMIT $param1
+                }
+                RETURN pag
               }
               WITH pag AS this0
               CALL (this0) {

@@ -59,8 +59,11 @@ describe("https://github.com/neo4j/graphql/issues/4001", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (n:Video) RETURN n
-                SKIP toInteger($param0.offset) LIMIT toInteger($param0.limit)
+                CALL (this) {
+                  MATCH (n:Video) RETURN n
+                  SKIP toInteger($param0.offset) LIMIT toInteger($param0.limit)
+                }
+                RETURN n
               }
               WITH n AS this0
               WITH this0 { .id } AS this0
@@ -111,8 +114,11 @@ describe("https://github.com/neo4j/graphql/issues/4001", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (n:Video) RETURN n
-                SKIP toInteger($param0.offset) LIMIT toInteger($param0.limit)
+                CALL (this) {
+                  MATCH (n:Video) RETURN n
+                  SKIP toInteger($param0.offset) LIMIT toInteger($param0.limit)
+                }
+                RETURN n
               }
               WITH n AS this0
               WITH this0 { .id } AS this0
@@ -156,8 +162,11 @@ describe("https://github.com/neo4j/graphql/issues/4001", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (n:Video) RETURN n
-                SKIP toInteger($param0.offset) LIMIT toInteger($param0.limit)
+                CALL (this) {
+                  MATCH (n:Video) RETURN n
+                  SKIP toInteger($param0.offset) LIMIT toInteger($param0.limit)
+                }
+                RETURN n
               }
               WITH n AS this0
               WITH this0 { .id } AS this0

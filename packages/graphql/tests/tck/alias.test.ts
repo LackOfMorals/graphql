@@ -61,7 +61,10 @@ describe("Cypher Alias", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (m:Movie)
+                CALL (this) {
+                  MATCH (m:Movie)
+                  RETURN m
+                }
                 RETURN m
               }
               WITH m AS this0

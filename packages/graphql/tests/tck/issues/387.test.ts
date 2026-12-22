@@ -72,7 +72,10 @@ describe("https://github.com/neo4j/graphql/issues/387", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                return '' + '' as result
+                CALL (this) {
+                  return '' + '' as result
+                }
+                RETURN result
               }
               WITH result AS this0
               RETURN this0 AS var1
@@ -80,7 +83,10 @@ describe("https://github.com/neo4j/graphql/issues/387", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                return '' + '' as result
+                CALL (this) {
+                  return '' + '' as result
+                }
+                RETURN result
               }
               WITH result AS this2
               RETURN this2 AS var3
@@ -88,7 +94,10 @@ describe("https://github.com/neo4j/graphql/issues/387", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                return ['' + ''] as result
+                CALL (this) {
+                  return ['' + ''] as result
+                }
+                RETURN result
               }
               UNWIND result AS var4
               WITH var4 AS this5
@@ -97,7 +106,10 @@ describe("https://github.com/neo4j/graphql/issues/387", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                return ['' + ''] as result
+                CALL (this) {
+                  return ['' + ''] as result
+                }
+                RETURN result
               }
               UNWIND result AS var7
               WITH var7 AS this8

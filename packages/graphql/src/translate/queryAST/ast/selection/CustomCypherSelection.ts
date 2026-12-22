@@ -75,12 +75,16 @@ export class CustomCypherSelection extends EntitySelection {
 
         const nestedTarget = this.attachedTo === "relationship" ? context.relationship : context.target;
         if (this.isNested && nestedTarget) {
+            // Alias the parent to `this` outside the user statement, then import it with a
+            // scope clause, so that every branch of a UNION in the statement sees it.
             const aliasTargetToPublicTarget = new Cypher.With([nestedTarget, CYPHER_TARGET_VARIABLE]);
-            statementSubquery = new Cypher.Call(Cypher.utils.concat(aliasTargetToPublicTarget, statementCypherQuery), [
-                nestedTarget,
-            ]);
+            const userStatement = new Cypher.Call(statementCypherQuery, [CYPHER_TARGET_VARIABLE]);
+            statementSubquery = new Cypher.Call(
+                Cypher.utils.concat(aliasTargetToPublicTarget, userStatement, new Cypher.Return(returnVariable)),
+                [nestedTarget]
+            );
         } else {
-            statementSubquery = new Cypher.Call(statementCypherQuery);
+            statementSubquery = new Cypher.Call(statementCypherQuery, []);
         }
 
         let selection: Cypher.With;

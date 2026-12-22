@@ -45,7 +45,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN point({ longitude: 1.0, latitude: 1.0 }) AS l
+                CALL (this) {
+                  RETURN point({ longitude: 1.0, latitude: 1.0 }) AS l
+                }
+                RETURN l
               }
               WITH l AS this0
               RETURN this0 AS var1
@@ -55,7 +58,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN point({ longitude: 1.0, latitude: 1.0 }) AS l
+                CALL (this) {
+                  RETURN point({ longitude: 1.0, latitude: 1.0 }) AS l
+                }
+                RETURN l
               }
               WITH l AS this2
               RETURN this2 AS var3
@@ -115,7 +121,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN point({ x: 1.0, y: 1.0, z: 1.0 }) AS l
+                CALL (this) {
+                  RETURN point({ x: 1.0, y: 1.0, z: 1.0 }) AS l
+                }
+                RETURN l
               }
               WITH l AS this0
               RETURN this0 AS var1
@@ -125,7 +134,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN point({ x: 1.0, y: 1.0, z: 1.0 }) AS l
+                CALL (this) {
+                  RETURN point({ x: 1.0, y: 1.0, z: 1.0 }) AS l
+                }
+                RETURN l
               }
               WITH l AS this2
               RETURN this2 AS var3

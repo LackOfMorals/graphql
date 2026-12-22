@@ -86,8 +86,11 @@ describe("https://github.com/neo4j/graphql/issues/1364", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                  RETURN count(DISTINCT genre) as result
+                  CALL (this) {
+                    MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                    RETURN count(DISTINCT genre) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2
@@ -126,8 +129,11 @@ describe("https://github.com/neo4j/graphql/issues/1364", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                  RETURN count(DISTINCT genre) as result
+                  CALL (this) {
+                    MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                    RETURN count(DISTINCT genre) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2
@@ -167,8 +173,11 @@ describe("https://github.com/neo4j/graphql/issues/1364", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                  RETURN count(DISTINCT genre) as result
+                  CALL (this) {
+                    MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                    RETURN count(DISTINCT genre) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2
@@ -176,8 +185,11 @@ describe("https://github.com/neo4j/graphql/issues/1364", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
-                  RETURN count(DISTINCT actor) as result
+                  CALL (this) {
+                    MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                    RETURN count(DISTINCT actor) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this3
                 RETURN this3 AS var4

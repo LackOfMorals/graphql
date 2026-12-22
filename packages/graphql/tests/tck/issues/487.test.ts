@@ -73,7 +73,7 @@ describe("https://github.com/neo4j/graphql/issues/487", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (node)
               WHERE
                   \\"Book\\" IN labels(node) OR
@@ -182,7 +182,7 @@ describe("https://github.com/neo4j/graphql/issues/487", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (node)
               WHERE
                   \\"Book\\" IN labels(node) OR

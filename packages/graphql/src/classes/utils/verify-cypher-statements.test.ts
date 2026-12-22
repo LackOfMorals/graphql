@@ -57,7 +57,6 @@ describe("@cypher statement check", () => {
         expect(buildCypherStatementCheck({ location: "T.f", statement, target: "node" })).toMatchInlineSnapshot(`
           "MATCH (this)
           CALL (this) {
-            WITH this AS this
             RETURN 1 AS x
           }
           RETURN *"
@@ -66,13 +65,12 @@ describe("@cypher statement check", () => {
             .toMatchInlineSnapshot(`
               "MATCH (this0)-[this]->(this1)
               CALL (this) {
-                WITH this AS this
                 RETURN 1 AS x
               }
               RETURN *"
             `);
         expect(buildCypherStatementCheck({ location: "Query.f", statement, target: "root" })).toMatchInlineSnapshot(`
-          "CALL {
+          "CALL () {
             RETURN 1 AS x
           }
           RETURN *"

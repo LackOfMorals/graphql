@@ -56,7 +56,10 @@ describe("https://github.com/neo4j/graphql/issues/6491", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  RETURN this['name'] = 'test' AS result
+                  CALL (this) {
+                    RETURN this['name'] = 'test' AS result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2
@@ -66,7 +69,10 @@ describe("https://github.com/neo4j/graphql/issues/6491", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  RETURN this['name'] = 'test' AS result
+                  CALL (this) {
+                    RETURN this['name'] = 'test' AS result
+                  }
+                  RETURN result
                 }
                 WITH result AS this3
                 RETURN this3 AS var4

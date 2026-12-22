@@ -183,7 +183,10 @@ describe("Cypher Auth Roles - deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:HAS_HISTORY]->(h:History) RETURN h
+                CALL (this) {
+                  MATCH (this)-[:HAS_HISTORY]->(h:History) RETURN h
+                }
+                RETURN h
               }
               WITH h AS this0
               WITH *

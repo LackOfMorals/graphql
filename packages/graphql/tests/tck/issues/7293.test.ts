@@ -138,7 +138,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this0) {
                   CALL (this0) {
                     WITH this0 AS this
-                    RETURN \\"continentCreateRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"continentCreateRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this1
                   RETURN this1 AS var2
@@ -151,7 +154,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this0) {
                   CALL (this0) {
                     WITH this0 AS this
-                    RETURN \\"continentCreateRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"continentCreateRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this4
                   RETURN this4 AS var5
@@ -159,7 +165,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN \\"countryCreateRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"countryCreateRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this6
                   RETURN this6 AS var7
@@ -215,7 +224,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this1) {
                   CALL (this1) {
                     WITH this1 AS this
-                    RETURN \\"continentDeleteRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"continentDeleteRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this2
                   RETURN this2 AS var3
@@ -229,7 +241,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this1) {
                   CALL (this1) {
                     WITH this1 AS this
-                    RETURN \\"continentDeleteRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"continentDeleteRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this4
                   RETURN this4 AS var5
@@ -284,7 +299,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this1) {
                   CALL (this1) {
                     WITH this1 AS this
-                    RETURN \\"continentCreateRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"continentCreateRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this2
                   RETURN this2 AS var3
@@ -297,7 +315,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this1) {
                   CALL (this1) {
                     WITH this1 AS this
-                    RETURN \\"continentCreateRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"continentCreateRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this5
                   RETURN this5 AS var6
@@ -305,7 +326,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (this0) {
                   CALL (this0) {
                     WITH this0 AS this
-                    RETURN \\"countryCreateRelationship\\" as result
+                    CALL (this) {
+                      RETURN \\"countryCreateRelationship\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this7
                   RETURN this7 AS var8
@@ -320,7 +344,10 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
                 CALL (*) {
                   CALL (this0) {
                     WITH this0 AS this
-                    RETURN \\"countryCreate\\" as result
+                    CALL (this) {
+                      RETURN \\"countryCreate\\" as result
+                    }
+                    RETURN result
                   }
                   WITH result AS this9
                   RETURN this9 AS var10

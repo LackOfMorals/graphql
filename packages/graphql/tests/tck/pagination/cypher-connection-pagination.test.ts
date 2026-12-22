@@ -100,8 +100,11 @@ describe("Cypher Connection pagination", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                  RETURN count(DISTINCT genre) as result
+                  CALL (this) {
+                    MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                    RETURN count(DISTINCT genre) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2
@@ -141,8 +144,11 @@ describe("Cypher Connection pagination", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                  RETURN count(DISTINCT genre) as result
+                  CALL (this) {
+                    MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                    RETURN count(DISTINCT genre) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2
@@ -183,7 +189,10 @@ describe("Cypher Connection pagination", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  CALL (this) {
+                    MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  }
+                  RETURN count
                 }
                 WITH count AS this1
                 RETURN this1 AS var2
@@ -191,8 +200,11 @@ describe("Cypher Connection pagination", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                  RETURN count(DISTINCT genre) as result
+                  CALL (this) {
+                    MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                    RETURN count(DISTINCT genre) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this3
                 RETURN this3 AS var4
@@ -240,7 +252,10 @@ describe("Cypher Connection pagination", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  CALL (this) {
+                    MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  }
+                  RETURN count
                 }
                 WITH count AS this1
                 RETURN this1 AS var2
@@ -306,8 +321,11 @@ describe("Cypher Connection pagination", () => {
                   CALL (this2) {
                     CALL (this2) {
                       WITH this2 AS this
-                      MATCH (this)<-[:HAS_GENRE]-(movie:Movie)
-                      RETURN count(DISTINCT movie) as result
+                      CALL (this) {
+                        MATCH (this)<-[:HAS_GENRE]-(movie:Movie)
+                        RETURN count(DISTINCT movie) as result
+                      }
+                      RETURN result
                     }
                     WITH result AS this3
                     RETURN this3 AS var4
@@ -368,8 +386,11 @@ describe("Cypher Connection pagination", () => {
                   CALL (this2) {
                     CALL (this2) {
                       WITH this2 AS this
-                      MATCH (this)-[r:ACTED_IN]->(:Movie)
-                      RETURN sum(r.screenTime) as sum
+                      CALL (this) {
+                        MATCH (this)-[r:ACTED_IN]->(:Movie)
+                        RETURN sum(r.screenTime) as sum
+                      }
+                      RETURN sum
                     }
                     WITH sum AS this3
                     RETURN this3 AS var4

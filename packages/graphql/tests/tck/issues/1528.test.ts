@@ -66,8 +66,11 @@ describe("https://github.com/neo4j/graphql/issues/1528", () => {
                 CALL (this1) {
                   CALL (this1) {
                     WITH this1 AS this
-                    MATCH (this)<-[:ACTED_IN]-(ac:Person)
-                    RETURN count(ac) as res
+                    CALL (this) {
+                      MATCH (this)<-[:ACTED_IN]-(ac:Person)
+                      RETURN count(ac) as res
+                    }
+                    RETURN res
                   }
                   WITH res AS this2
                   RETURN this2 AS var3

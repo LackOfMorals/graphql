@@ -50,7 +50,10 @@ describe("https://github.com/neo4j/graphql/issues/4838", () => {
             CALL (create_this1) {
               CALL (create_this1) {
                 WITH create_this1 AS this
-                RETURN true AS value
+                CALL (this) {
+                  RETURN true AS value
+                }
+                RETURN value
               }
               WITH value AS create_this2
               RETURN create_this2 AS create_var3
@@ -102,7 +105,10 @@ describe("https://github.com/neo4j/graphql/issues/4838", () => {
               CALL (create_this7) {
                 CALL (create_this7) {
                   WITH create_this7 AS this
-                  RETURN true AS value
+                  CALL (this) {
+                    RETURN true AS value
+                  }
+                  RETURN value
                 }
                 WITH value AS create_this8
                 RETURN create_this8 AS create_var9

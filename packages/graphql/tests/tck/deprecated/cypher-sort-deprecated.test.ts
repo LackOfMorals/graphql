@@ -166,8 +166,11 @@ describe("Cypher sort deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                RETURN count(DISTINCT genre) as result
+                CALL (this) {
+                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                  RETURN count(DISTINCT genre) as result
+                }
+                RETURN result
               }
               WITH result AS this0
               RETURN this0 AS var1
@@ -197,8 +200,11 @@ describe("Cypher sort deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                RETURN count(DISTINCT genre) as result
+                CALL (this) {
+                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                  RETURN count(DISTINCT genre) as result
+                }
+                RETURN result
               }
               WITH result AS this0
               RETURN this0 AS var1
@@ -226,8 +232,11 @@ describe("Cypher sort deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                RETURN count(DISTINCT genre) as result
+                CALL (this) {
+                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                  RETURN count(DISTINCT genre) as result
+                }
+                RETURN result
               }
               WITH result AS this0
               RETURN this0 AS var1
@@ -389,8 +398,11 @@ describe("Cypher sort deprecated", () => {
               CALL (this1) {
                 CALL (this1) {
                   WITH this1 AS this
-                  MATCH (this)<-[:HAS_GENRE]-(movie:Movie)
-                  RETURN count(DISTINCT movie) as result
+                  CALL (this) {
+                    MATCH (this)<-[:HAS_GENRE]-(movie:Movie)
+                    RETURN count(DISTINCT movie) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this2
                 RETURN this2 AS var3
@@ -443,7 +455,10 @@ describe("Cypher sort deprecated", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  CALL (this) {
+                    MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                  }
+                  RETURN count
                 }
                 WITH count AS this1
                 RETURN this1 AS var2
@@ -460,8 +475,11 @@ describe("Cypher sort deprecated", () => {
                   CALL (this4) {
                     CALL (this4) {
                       WITH this4 AS this
-                      MATCH (this)-[r:ACTED_IN]->(:Movie)
-                      RETURN sum(r.screenTime) as sum
+                      CALL (this) {
+                        MATCH (this)-[r:ACTED_IN]->(:Movie)
+                        RETURN sum(r.screenTime) as sum
+                      }
+                      RETURN sum
                     }
                     WITH sum AS this5
                     RETURN this5 AS var6
@@ -527,7 +545,10 @@ describe("Cypher sort deprecated", () => {
                 CALL (this1) {
                   CALL (this1) {
                     WITH this1 AS this
-                    MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                    CALL (this) {
+                      MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                    }
+                    RETURN count
                   }
                   WITH count AS this2
                   RETURN this2 AS var3
@@ -544,8 +565,11 @@ describe("Cypher sort deprecated", () => {
                     CALL (this5) {
                       CALL (this5) {
                         WITH this5 AS this
-                        MATCH (this)-[r:ACTED_IN]->(:Movie)
-                        RETURN sum(r.screenTime) as sum
+                        CALL (this) {
+                          MATCH (this)-[r:ACTED_IN]->(:Movie)
+                          RETURN sum(r.screenTime) as sum
+                        }
+                        RETURN sum
                       }
                       WITH sum AS this6
                       RETURN this6 AS var7

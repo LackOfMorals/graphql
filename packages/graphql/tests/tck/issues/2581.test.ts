@@ -81,13 +81,19 @@ describe("https://github.com/neo4j/graphql/issues/2581", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:AUTHORED_BOOK]->(b:Book) RETURN b AS result ORDER BY b.year DESC LIMIT 1
+                CALL (this) {
+                  MATCH (this)-[:AUTHORED_BOOK]->(b:Book) RETURN b AS result ORDER BY b.year DESC LIMIT 1
+                }
+                RETURN result
               }
               WITH result AS this0
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  OPTIONAL MATCH(sales:Sales) WHERE this.refID = sales.refID WITH count(sales) as result RETURN result as result
+                  CALL (this) {
+                    OPTIONAL MATCH(sales:Sales) WHERE this.refID = sales.refID WITH count(sales) as result RETURN result as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2
@@ -122,13 +128,19 @@ describe("https://github.com/neo4j/graphql/issues/2581", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:AUTHORED_BOOK]->(b:Book) RETURN b AS result ORDER BY b.year DESC LIMIT 1
+                CALL (this) {
+                  MATCH (this)-[:AUTHORED_BOOK]->(b:Book) RETURN b AS result ORDER BY b.year DESC LIMIT 1
+                }
+                RETURN result
               }
               WITH result AS this0
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  OPTIONAL MATCH(sales:Sales) WHERE this.refID = sales.refID WITH count(sales) as result RETURN result as result
+                  CALL (this) {
+                    OPTIONAL MATCH(sales:Sales) WHERE this.refID = sales.refID WITH count(sales) as result RETURN result as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this1
                 RETURN this1 AS var2

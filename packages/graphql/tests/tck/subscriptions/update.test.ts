@@ -46,7 +46,7 @@ describe("Subscriptions metadata on update", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE this.id = $param0
@@ -85,7 +85,7 @@ describe("Subscriptions metadata on update", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE this.id = $param0

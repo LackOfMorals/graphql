@@ -42,7 +42,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             UNWIND $create_param0 AS create_var0
             CALL (create_var0) {
               CREATE (create_this1:Movie)
@@ -77,7 +77,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             UNWIND $create_param0 AS create_var0
             CALL (create_var0) {
               CREATE (create_this1:Movie)
@@ -120,7 +120,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             UNWIND $create_param0 AS create_var0
             CALL (create_var0) {
               CREATE (create_this1:Movie)
@@ -199,7 +199,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             UNWIND $create_param0 AS create_var0
             CALL (create_var0) {
               CREATE (create_this1:Movie)
@@ -289,7 +289,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Movie)
               SET this0.id = $param0
@@ -332,7 +332,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Movie)
               SET this0.id = $param0
@@ -388,7 +388,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Movie)
               SET this0.id = $param0
@@ -444,7 +444,7 @@ describe("Cypher Create", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Actor)
               SET this0.name = $param0

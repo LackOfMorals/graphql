@@ -80,7 +80,7 @@ describe("context-variable-not-always-resolved-on-cypher-queries", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Exprlabel&test&Resource)
             WHERE EXISTS {
               MATCH (this)-[:realizationOf]->(this0:WorkLabel&test&Resource)
@@ -138,7 +138,7 @@ describe("context-variable-not-always-resolved-on-cypher-queries", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Exprlabel&test&Resource)
             WHERE EXISTS {
               MATCH (this)-[:realizationOf]->(this0:WorkLabel&test&Resource)
@@ -211,7 +211,7 @@ describe("context-variable-not-always-resolved-on-cypher-queries", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Exprlabel&test&Resource)
             WHERE EXISTS {
               MATCH (this)-[:realizationOf]->(this0:WorkLabel&test&Resource)

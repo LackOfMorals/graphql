@@ -142,7 +142,7 @@ describe("https://github.com/neo4j/graphql/issues/2396", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Mandate)
             WITH *
             WHERE (EXISTS {
@@ -219,7 +219,7 @@ describe("https://github.com/neo4j/graphql/issues/2396", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Mandate)
             WITH *
             WHERE ((this.price >= $param0 AND EXISTS {
@@ -308,7 +308,7 @@ describe("https://github.com/neo4j/graphql/issues/2396", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Mandate)
             WITH *
             WHERE ((this.price >= $param0 AND EXISTS {
@@ -410,7 +410,7 @@ describe("https://github.com/neo4j/graphql/issues/2396", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Mandate)
             WITH *
             WHERE ((this.price >= $param0 AND EXISTS {
@@ -523,7 +523,7 @@ describe("https://github.com/neo4j/graphql/issues/2396", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Mandate)
             WITH *
             WHERE ((this.price >= $param0 AND EXISTS {

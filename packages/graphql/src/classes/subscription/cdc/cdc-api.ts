@@ -7,6 +7,7 @@ import Cypher from "@neo4j/cypher-builder";
 import type { Driver, Integer, QueryConfig } from "neo4j-driver";
 import { Neo4jError } from "neo4j-driver";
 import { errorHasGQLStatus } from "../../../utils/error-has-gql-status";
+import { withCypherVersion } from "../../../utils/with-cypher-version";
 import type { CDCQueryResponse } from "./cdc-types";
 
 export class CDCApi {
@@ -141,7 +142,7 @@ export class CDCApi {
 
     private async runProcedure<T>(procedure: Cypher.Clause): Promise<T[]> {
         const { cypher, params } = procedure.build();
-        const result = await this.driver.executeQuery(cypher, params, this.queryConfig);
+        const result = await this.driver.executeQuery(withCypherVersion(cypher), params, this.queryConfig);
         return result.records.map((record) => {
             return record.toObject() as Record<string, any>;
         }) as T[];

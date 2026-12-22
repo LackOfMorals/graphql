@@ -46,7 +46,7 @@ describe("Root Connection Query tests", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:Movie)
             WHERE this0.title = $param0
             WITH collect({node: this0}) AS edges, count(this0) AS totalCount
@@ -81,7 +81,7 @@ describe("Root Connection Query tests", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:Movie)
             WITH collect({node: this0}) AS edges
             CALL (edges) {
@@ -118,7 +118,7 @@ describe("Root Connection Query tests", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:Movie)
             WHERE this0.title CONTAINS $param0
             WITH collect({node: this0}) AS edges
@@ -164,7 +164,7 @@ describe("Root Connection Query tests", () => {
         `;
         const result = await translateQuery(neoSchema, query);
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:Movie)
             WITH collect({node: this0}) AS edges
             CALL (edges) {

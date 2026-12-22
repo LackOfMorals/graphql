@@ -56,7 +56,7 @@ describe("Cypher Aggregations Many while Alias fields", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               MATCH (this:Movie)
               RETURN {nodes: count(DISTINCT this)} AS var0

@@ -35,7 +35,7 @@ describe("https://github.com/neo4j/graphql/issues/6618", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:ProductInstance)
             WITH count(this0) AS totalCount
             RETURN {totalCount: totalCount} AS this"
@@ -56,7 +56,7 @@ describe("https://github.com/neo4j/graphql/issues/6618", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:Asset)
             WITH count(this0) AS totalCount
             RETURN {totalCount: totalCount} AS this"

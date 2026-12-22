@@ -35,7 +35,7 @@ describe("Cypher BigInt", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:File)
             WHERE this.size = $param0
             RETURN this { .name } AS this"
@@ -63,7 +63,7 @@ describe("Cypher BigInt", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:File)
             WHERE this.size = $param0
             RETURN this { .name } AS this"
@@ -93,7 +93,7 @@ describe("Cypher BigInt", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:File)
             WHERE this.size = $param0
             RETURN this { .name } AS this"

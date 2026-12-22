@@ -16,7 +16,8 @@ import {
     createRuleViolation,
     getCardinalityRule,
 } from "../../translate/queryAST/utils/relationship-guard";
-import { SUPPORTED_CYPHER_VERSION, type Neo4jGraphQLSessionConfig } from "../Executor";
+import type { Neo4jGraphQLSessionConfig } from "../Executor";
+import { withCypherVersion } from "../../utils/with-cypher-version";
 
 const debug = Debug(DEBUG_EXECUTE);
 
@@ -117,10 +118,7 @@ async function checkRelationship({
 
     const countQuery = match.return([Cypher.count(source), new Cypher.NamedVariable("total")]).build();
     debug(`About to execute Cypher: ${countQuery.cypher}`);
-    const countResult = await session.run(
-        `CYPHER ${SUPPORTED_CYPHER_VERSION}\n${countQuery.cypher}`,
-        countQuery.params
-    );
+    const countResult = await session.run(withCypherVersion(countQuery.cypher), countQuery.params);
     const total = toNumber(countResult.records[0]?.get("total"));
     if (total === 0) {
         return undefined;
@@ -132,10 +130,7 @@ async function checkRelationship({
         .limit(new Cypher.Param(int(sampleSize)))
         .build();
     debug(`About to execute Cypher: ${sampleQuery.cypher}`);
-    const sampleResult = await session.run(
-        `CYPHER ${SUPPORTED_CYPHER_VERSION}\n${sampleQuery.cypher}`,
-        sampleQuery.params
-    );
+    const sampleResult = await session.run(withCypherVersion(sampleQuery.cypher), sampleQuery.params);
 
     return {
         entity: relationship.source.name,

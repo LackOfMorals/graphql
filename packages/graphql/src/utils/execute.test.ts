@@ -35,7 +35,7 @@ describe("execute", () => {
 
                         const tx = {
                             run: (paramCypher, paramParams) => {
-                                expect(paramCypher).toBe(`CYPHER 5\n${cypher}`);
+                                expect(paramCypher).toBe(`CYPHER 25\n${cypher}`);
                                 expect(paramParams).toEqual(params);
 
                                 return { records, summary: { counters: { updates: () => ({ test: 1 }) } } };
@@ -113,7 +113,7 @@ describe("execute", () => {
 
                     const tx = {
                         run: (paramCypher: string, paramParams) => {
-                            expect(trimmer(paramCypher)).toBe(`CYPHER 5 ${cypher}`);
+                            expect(trimmer(paramCypher)).toBe(`CYPHER 25 ${cypher}`);
                             expect(paramParams).toEqual(params);
 
                             return { records, summary: { counters: { updates: () => ({ test: 1 }) } } };
@@ -176,7 +176,7 @@ describe("execute", () => {
         `);
 
             const expectedCypher = trimmer(`
-            CYPHER 5
+            CYPHER 25
             CYPHER runtime=interpreted planner=cost updateStrategy=default expressionEngine=compiled operatorEngine=compiled interpretedPipesFallback=all replan=default
             CREATE (u:User {title: $title})
             RETURN u { .title } as u
@@ -283,7 +283,7 @@ describe("execute", () => {
 
                     const tx = {
                         run: (paramCypher: string, paramParams) => {
-                            expect(trimmer(paramCypher)).toBe(`CYPHER 5 ${cypher}`);
+                            expect(trimmer(paramCypher)).toBe(`CYPHER 25 ${cypher}`);
                             expect(paramParams).toEqual(params);
 
                             return { records, summary: { counters: { updates: () => ({ test: 1 }) } } };
@@ -380,7 +380,7 @@ describe("execute", () => {
 
                     const tx = {
                         run: (paramCypher: string, paramParams) => {
-                            expect(trimmer(paramCypher)).toBe(`CYPHER 5 ${cypher}`);
+                            expect(trimmer(paramCypher)).toBe(`CYPHER 25 ${cypher}`);
                             expect(paramParams).toEqual(params);
 
                             return { records, summary: { counters: { updates: () => ({ test: 1 }) } } };

@@ -52,7 +52,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -101,7 +101,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -157,7 +157,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -213,7 +213,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -280,7 +280,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -351,7 +351,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -407,7 +407,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -468,7 +468,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -529,7 +529,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -600,7 +600,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
                 const result = await translateQuery(neoSchema, query);
 
                 expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                    "CYPHER 5
+                    "CYPHER 25
                     MATCH (this:Post)
                     CALL (this) {
                       MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -681,7 +681,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Post)
                 WHERE (this.content = $param0 AND this.alternateContent = $param1)
                 RETURN this { .content } AS this"
@@ -714,7 +714,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Post)
                 WHERE ((this.content = $param0 AND this.alternateContent = $param1) OR this.content = $param2)
                 RETURN this { .content } AS this"
@@ -741,7 +741,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Post)
                 WHERE NOT (this.content = $param0 AND this.alternateContent = $param1)
                 RETURN this { .content } AS this"
@@ -769,7 +769,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Post)
                 WHERE EXISTS {
                   MATCH (this)<-[:LIKES]-(this0:User)
@@ -798,7 +798,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Post)
                 WHERE ((EXISTS {
                   MATCH (this)<-[:LIKES]-(this0:User)
@@ -841,7 +841,7 @@ describe("https://github.com/neo4j/graphql/issues/3765", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Post)
                 WHERE (EXISTS {
                   MATCH (this)<-[:LIKES]-(this0:User)

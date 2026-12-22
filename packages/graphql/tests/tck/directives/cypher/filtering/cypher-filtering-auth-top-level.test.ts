@@ -56,7 +56,7 @@ describe("cypher directive filtering top level - Auth", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               MATCH (m:Movie) RETURN m
             }
@@ -133,7 +133,7 @@ describe("cypher directive filtering top level - Auth", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               MATCH (m:Movie) RETURN m
             }
@@ -218,7 +218,7 @@ describe("cypher directive filtering top level - Auth", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               MATCH (m:Movie) RETURN m
             }
@@ -280,7 +280,7 @@ describe("cypher directive filtering top level - Auth", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -359,7 +359,7 @@ describe("cypher directive filtering top level - Auth", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               MATCH (m:Movie) RETURN m
             }
@@ -438,7 +438,7 @@ describe("cypher directive filtering top level - Auth", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               MATCH (m:Movie) RETURN m
             }

@@ -71,7 +71,7 @@ describe("phrase input - genAI plugin", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             WITH genai.vector.encode($param0, 'OpenAI', {token: $param1, model: $param2, dimensions: $param3}) AS var0
             CALL db.index.vector.queryNodes('movie_index', 4, var0) YIELD node AS this1, score AS var2
             WHERE $param4 IN labels(this1)

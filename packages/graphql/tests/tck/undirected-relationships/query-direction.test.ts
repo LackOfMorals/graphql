@@ -38,7 +38,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 CALL (this) {
                   MATCH (this)-[this0:FRIENDS_WITH]->(this1:User)
@@ -67,7 +67,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WHERE EXISTS {
                   MATCH (this)-[:FRIENDS_WITH]->(this0:User)
@@ -109,7 +109,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WITH *
                 WHERE EXISTS {
@@ -163,7 +163,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WITH *
                 WHERE EXISTS {
@@ -225,7 +225,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WITH *
                 WHERE EXISTS {
@@ -273,7 +273,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WHERE EXISTS {
                   MATCH (this)-[:FRIENDS_WITH]->(this0:User)
@@ -333,7 +333,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 CALL (this) {
                   MATCH (this)-[this0:FRIENDS_WITH]-(this1:User)
@@ -362,7 +362,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WHERE EXISTS {
                   MATCH (this)-[:FRIENDS_WITH]-(this0:User)
@@ -404,7 +404,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WITH *
                 WHERE EXISTS {
@@ -458,7 +458,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WITH *
                 WHERE EXISTS {
@@ -520,7 +520,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WITH *
                 WHERE EXISTS {
@@ -568,7 +568,7 @@ describe("queryDirection in relationships", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:User)
                 WHERE EXISTS {
                   MATCH (this)-[:FRIENDS_WITH]-(this0:User)

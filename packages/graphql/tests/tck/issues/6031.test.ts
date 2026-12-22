@@ -58,7 +58,7 @@ describe("https://github.com/neo4j/graphql/issues/6031", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL () {
               CALL () {
                 MATCH (this0:Series)
@@ -104,7 +104,7 @@ describe("https://github.com/neo4j/graphql/issues/6031", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:Actor)
             WITH collect({node: this0}) AS edges
             CALL (edges) {

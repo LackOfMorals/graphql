@@ -79,7 +79,7 @@ describe("https://github.com/neo4j/graphql/issues/901", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Series)
             WHERE (EXISTS {
               MATCH (this)-[this0:HAS_MANUFACTURER]->(this1:Series)

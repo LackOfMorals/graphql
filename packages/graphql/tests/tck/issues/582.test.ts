@@ -60,7 +60,7 @@ describe("#582", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Entity)
             WHERE (this.type = $param0 AND EXISTS {
               MATCH (this)-[this0:EDGE]->(this1:Entity)
@@ -120,7 +120,7 @@ describe("#582", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Entity)
             WHERE (this.type = $param0 AND EXISTS {
               MATCH (this)-[this0:EDGE]->(this1:Entity)

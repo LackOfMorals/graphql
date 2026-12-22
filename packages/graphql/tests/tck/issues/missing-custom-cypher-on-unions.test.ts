@@ -138,7 +138,7 @@ describe("Missing custom Cypher on unions", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:HierarchicalComponent&Resource)
             WHERE (this.uri IN $param0 AND EXISTS {
               MATCH (this)-[:isContained]->(this0:HierarchicalRoot&Resource)

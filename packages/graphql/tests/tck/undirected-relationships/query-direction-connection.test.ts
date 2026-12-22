@@ -34,7 +34,7 @@ describe("QueryDirection in relationships connection", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:User)
             CALL (this) {
               MATCH (this)-[this0:FRIENDS_WITH]->(this1:User)
@@ -71,7 +71,7 @@ describe("QueryDirection in relationships connection", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:User)
             CALL (this) {
               MATCH (this)-[this0:FRIENDS_WITH]-(this1:User)

@@ -58,7 +58,7 @@ describe("Cypher -> Connections -> Filtering -> Node -> AND", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               MATCH (this)<-[this0:ACTED_IN]-(this1:Actor)
@@ -105,7 +105,7 @@ describe("Cypher -> Connections -> Filtering -> Node -> AND", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               MATCH (this)<-[this0:ACTED_IN]-(this1:Actor)

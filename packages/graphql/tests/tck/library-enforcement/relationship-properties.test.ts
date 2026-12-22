@@ -52,7 +52,7 @@ describe("relationship properties with the guard on", () => {
             `
         );
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Link)
           WITH *
           WHERE this.name = $param0
@@ -103,7 +103,7 @@ describe("relationship properties with the guard on", () => {
         expect(cypher.lastIndexOf("DELETE")).toBeLessThan(cypher.indexOf("CREATE"));
         expect(cypher.match(/apoc\.util\.validate/g)).toHaveLength(1);
         expect(cypher).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Link)
           WITH *
           WHERE this.name = $param0
@@ -156,7 +156,7 @@ describe("relationship properties with the guard on", () => {
         expect(cypher).not.toContain("apoc.lock.nodes");
         expect(cypher).not.toContain("apoc.util.validate");
         expect(cypher).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Link)
           WITH *
           WHERE this.name = $param0

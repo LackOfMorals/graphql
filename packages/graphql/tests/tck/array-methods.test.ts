@@ -34,7 +34,7 @@ describe("Arrays Methods", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE apoc.util.validatePredicate(this.ratings IS NULL, 'Property ratings cannot be NULL', [0])
@@ -80,7 +80,7 @@ describe("Arrays Methods", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE (apoc.util.validatePredicate(this.ratings IS NULL, 'Property ratings cannot be NULL', [0]) AND apoc.util.validatePredicate(this.scores IS NULL, 'Property scores cannot be NULL', [0]))
@@ -141,7 +141,7 @@ describe("Arrays Methods", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE apoc.util.validatePredicate(this.filmingLocations IS NULL, 'Property filmingLocations cannot be NULL', [0])
@@ -199,7 +199,7 @@ describe("Arrays Methods", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE apoc.util.validatePredicate(this.ratings IS NULL, 'Property ratings cannot be NULL', [0])
@@ -254,7 +254,7 @@ describe("Arrays Methods", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE apoc.util.validatePredicate(this.ratings IS NULL, 'Property ratings cannot be NULL', [0])
@@ -301,7 +301,7 @@ describe("Arrays Methods", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE (apoc.util.validatePredicate(this.ratings IS NULL, 'Property ratings cannot be NULL', [0]) AND apoc.util.validatePredicate(this.scores IS NULL, 'Property scores cannot be NULL', [0]))
@@ -362,7 +362,7 @@ describe("Arrays Methods", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE apoc.util.validatePredicate(this.ratings IS NULL, 'Property ratings cannot be NULL', [0])
@@ -420,7 +420,7 @@ describe("Arrays Methods", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE (apoc.util.validatePredicate(this.ratings IS NULL, 'Property ratings cannot be NULL', [0]) AND apoc.util.validatePredicate(this.scores IS NULL, 'Property scores cannot be NULL', [0]))
@@ -489,7 +489,7 @@ describe("Arrays Methods", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             WITH *
             WHERE this.id = $param0
@@ -575,7 +575,7 @@ describe("Arrays Methods", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             WITH *
             WHERE this.id = $param0

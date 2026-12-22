@@ -17,6 +17,9 @@ permissions:
 jobs:
   release:
     name: Release
+    # Publishing to npm and opening version PRs happen only in neo4j/graphql.
+    # Forks (e.g. LackOfMorals/graphql) version locally and never publish.
+    if: github.repository == 'neo4j/graphql'
 
     runs-on: ubuntu-latest
 

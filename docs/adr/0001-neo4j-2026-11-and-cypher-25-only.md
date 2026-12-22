@@ -67,3 +67,5 @@ against Neo4j 2026.11.0):
   2026.10.
 
 ## Later references
+
+* ADR-0003 schedules this change for the 8.0.0 major line on `dev`.

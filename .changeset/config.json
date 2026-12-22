@@ -1,6 +1,6 @@
 {
     "$schema": "https://unpkg.com/@changesets/config@2.0.0/schema.json",
-    "changelog": ["@changesets/changelog-github", { "repo": "neo4j/graphql" }],
+    "changelog": ["@changesets/changelog-github", { "repo": "LackOfMorals/graphql" }],
     "commit": false,
     "fixed": [["@neo4j/graphql"]],
     "linked": [],

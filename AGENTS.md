@@ -158,6 +158,16 @@ escalate it; never bypass it.
 * Use the PR template (`.github/pull_request_template.md`), and say what
   verification actually ran.
 
+## Releases
+
+* `dev` is the 8.0.0 line, in changesets pre mode (`alpha`) (ADR-0003).
+  Breaking changes may land there. Each one needs an accepted
+  `breaking: true` ADR, a `major` changeset and an entry in
+  [`docs/migration/8.0.0.md`](docs/migration/8.0.0.md).
+* The fork never publishes to npm. The `Release` workflow runs only in
+  `neo4j/graphql`. Entering or leaving pre mode, and versioning, are
+  steps for a maintainer.
+
 ## Preview features
 
 New capabilities that aren't yet stable go behind one registry, the

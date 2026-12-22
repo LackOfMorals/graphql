@@ -87,3 +87,6 @@ removed and passes with it on.
   still needs APOC to raise the error.
 
 ## Later references
+
+* ADR-0003 makes 8.0.0, on `dev`, the major that turns enforcement on
+  by default. That change needs its own `major` changeset.

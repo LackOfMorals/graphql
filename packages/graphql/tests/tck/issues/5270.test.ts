@@ -82,7 +82,7 @@ describe("https://github.com/neo4j/graphql/issues/5270", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               OPTIONAL MATCH (u:User {id: $jwt.sub}) RETURN u
             }
             WITH u AS this0

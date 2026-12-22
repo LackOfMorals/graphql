@@ -57,7 +57,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this0
               RETURN this0 AS var1
@@ -126,7 +129,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this0
               RETURN this0 AS var1
@@ -136,7 +142,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this2
               RETURN this2 AS var3
@@ -259,7 +268,10 @@ describe("cypher directive filtering - Auth", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  RETURN \\"hello\\" AS s
+                  CALL (this) {
+                    RETURN \\"hello\\" AS s
+                  }
+                  RETURN s
                 }
                 WITH s AS this1
                 RETURN this1 AS var2
@@ -332,7 +344,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN \\"hello\\" AS s
+                CALL (this) {
+                  RETURN \\"hello\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this0
               RETURN this0 AS var1
@@ -403,8 +418,11 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN this.custom_field AS s
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field AS s
+                }
+                RETURN s
               }
               WITH s AS this0
               RETURN this0 AS var1

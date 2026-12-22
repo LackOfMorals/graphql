@@ -50,8 +50,11 @@ describe("cypher directive filtering - Aggregation", () => {
               CALL (this) {
                 CALL (this) {
                   WITH this AS this
-                  MATCH (this)
-                  RETURN this.custom_field as s
+                  CALL (this) {
+                    MATCH (this)
+                    RETURN this.custom_field as s
+                  }
+                  RETURN s
                 }
                 WITH s AS this0
                 RETURN this0 AS var1
@@ -116,8 +119,11 @@ describe("cypher directive filtering - Aggregation", () => {
               CALL (this) {
                 CALL (this) {
                   WITH this AS this
-                  MATCH (this)
-                  RETURN this.custom_field as s
+                  CALL (this) {
+                    MATCH (this)
+                    RETURN this.custom_field as s
+                  }
+                  RETURN s
                 }
                 WITH s AS this0
                 RETURN this0 AS var1
@@ -183,8 +189,11 @@ describe("cypher directive filtering - Aggregation", () => {
               CALL (this) {
                 CALL (this) {
                   WITH this AS this
-                  MATCH (this)
-                  RETURN this.custom_field as s
+                  CALL (this) {
+                    MATCH (this)
+                    RETURN this.custom_field as s
+                  }
+                  RETURN s
                 }
                 UNWIND s AS var0
                 WITH var0 AS this1
@@ -250,8 +259,11 @@ describe("cypher directive filtering - Aggregation", () => {
               CALL (this) {
                 CALL (this) {
                   WITH this AS this
-                  MATCH (this)
-                  RETURN this.custom_field as s
+                  CALL (this) {
+                    MATCH (this)
+                    RETURN this.custom_field as s
+                  }
+                  RETURN s
                 }
                 UNWIND s AS var0
                 WITH var0 AS this1

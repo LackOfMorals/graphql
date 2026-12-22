@@ -42,7 +42,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN $param0 as value
+                    CALL (this) {
+                      RETURN $param0 as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1
@@ -74,7 +77,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN $param0 as value
+                    CALL (this) {
+                      RETURN $param0 as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1
@@ -106,7 +112,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN NULL as value
+                    CALL (this) {
+                      RETURN NULL as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1
@@ -134,7 +143,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN NULL as value
+                    CALL (this) {
+                      RETURN NULL as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1
@@ -164,7 +176,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN $param0 as value
+                    CALL (this) {
+                      RETURN $param0 as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1
@@ -196,7 +211,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN $param0 as value
+                    CALL (this) {
+                      RETURN $param0 as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1
@@ -228,7 +246,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN NULL as value
+                    CALL (this) {
+                      RETURN NULL as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1
@@ -256,7 +277,10 @@ describe("https://github.com/neo4j/graphql/issues/4831", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    RETURN NULL as value
+                    CALL (this) {
+                      RETURN NULL as value
+                    }
+                    RETURN value
                   }
                   WITH value AS this0
                   RETURN this0 AS var1

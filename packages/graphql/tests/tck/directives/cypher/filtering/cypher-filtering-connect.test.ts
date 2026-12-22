@@ -77,7 +77,10 @@ describe("cypher directive filtering", () => {
                 CALL (this3) {
                   CALL (this3) {
                     WITH this3 AS this
-                    RETURN \\"hello world!\\" AS s
+                    CALL (this) {
+                      RETURN \\"hello world!\\" AS s
+                    }
+                    RETURN s
                   }
                   WITH s AS this4
                   RETURN this4 AS var5

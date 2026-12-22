@@ -41,7 +41,10 @@ describe("cypher directive filtering - Lists", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN ['a', 'b', 'c'] as list
+                CALL (this) {
+                  RETURN ['a', 'b', 'c'] as list
+                }
+                RETURN list
               }
               UNWIND list AS var0
               WITH var0 AS this1

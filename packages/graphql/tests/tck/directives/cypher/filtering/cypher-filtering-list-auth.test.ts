@@ -58,8 +58,11 @@ describe("cypher directive filtering - List Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN this.custom_field as list
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field as list
+                }
+                RETURN list
               }
               UNWIND list AS var0
               WITH var0 AS this1
@@ -70,8 +73,11 @@ describe("cypher directive filtering - List Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN this.custom_field as list
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field as list
+                }
+                RETURN list
               }
               UNWIND list AS var3
               WITH var3 AS this4
@@ -141,8 +147,11 @@ describe("cypher directive filtering - List Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN this.custom_field as list
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field as list
+                }
+                RETURN list
               }
               UNWIND list AS var0
               WITH var0 AS this1
@@ -213,8 +222,11 @@ describe("cypher directive filtering - List Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN this.custom_field as list
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field as list
+                }
+                RETURN list
               }
               UNWIND list AS var0
               WITH var0 AS this1
@@ -225,8 +237,11 @@ describe("cypher directive filtering - List Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN this.custom_field as list
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field as list
+                }
+                RETURN list
               }
               UNWIND list AS var3
               WITH var3 AS this4
@@ -352,8 +367,11 @@ describe("cypher directive filtering - List Auth", () => {
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (this)
-                  RETURN this.custom_field as list
+                  CALL (this) {
+                    MATCH (this)
+                    RETURN this.custom_field as list
+                  }
+                  RETURN list
                 }
                 UNWIND list AS var1
                 WITH var1 AS this2
@@ -428,8 +446,11 @@ describe("cypher directive filtering - List Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN this.custom_field as list
+                CALL (this) {
+                  MATCH (this)
+                  RETURN this.custom_field as list
+                }
+                RETURN list
               }
               UNWIND list AS var0
               WITH var0 AS this1
@@ -501,8 +522,11 @@ describe("cypher directive filtering - List Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)
-                RETURN ['a', 'b', 'c'] as list
+                CALL (this) {
+                  MATCH (this)
+                  RETURN ['a', 'b', 'c'] as list
+                }
+                RETURN list
               }
               UNWIND list AS var0
               WITH var0 AS this1

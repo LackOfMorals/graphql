@@ -88,8 +88,11 @@ describe("Cypher Sort tests", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                RETURN count(DISTINCT genre) as result
+                CALL (this) {
+                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                  RETURN count(DISTINCT genre) as result
+                }
+                RETURN result
               }
               WITH result AS this0
               RETURN this0 AS var1
@@ -119,8 +122,11 @@ describe("Cypher Sort tests", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                RETURN count(DISTINCT genre) as result
+                CALL (this) {
+                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                  RETURN count(DISTINCT genre) as result
+                }
+                RETURN result
               }
               WITH result AS this0
               RETURN this0 AS var1
@@ -151,7 +157,10 @@ describe("Cypher Sort tests", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                CALL (this) {
+                  MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                }
+                RETURN count
               }
               WITH count AS this0
               RETURN this0 AS var1
@@ -159,8 +168,11 @@ describe("Cypher Sort tests", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:HAS_GENRE]->(genre:Genre)
-                RETURN count(DISTINCT genre) as result
+                CALL (this) {
+                  MATCH (this)-[:HAS_GENRE]->(genre:Genre)
+                  RETURN count(DISTINCT genre) as result
+                }
+                RETURN result
               }
               WITH result AS this2
               RETURN this2 AS var3
@@ -197,7 +209,10 @@ describe("Cypher Sort tests", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                CALL (this) {
+                  MATCH (actor:Actor)-[:ACTED_IN]->(this) RETURN count(actor) as count
+                }
+                RETURN count
               }
               WITH count AS this0
               RETURN this0 AS var1
@@ -246,8 +261,11 @@ describe("Cypher Sort tests", () => {
               CALL (this1) {
                 CALL (this1) {
                   WITH this1 AS this
-                  MATCH (this)<-[:HAS_GENRE]-(movie:Movie)
-                  RETURN count(DISTINCT movie) as result
+                  CALL (this) {
+                    MATCH (this)<-[:HAS_GENRE]-(movie:Movie)
+                    RETURN count(DISTINCT movie) as result
+                  }
+                  RETURN result
                 }
                 WITH result AS this2
                 RETURN this2 AS var3

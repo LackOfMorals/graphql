@@ -104,7 +104,10 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (a:Actor)
+                CALL (this) {
+                  MATCH (a:Actor)
+                  RETURN a
+                }
                 RETURN a
               }
               WITH a AS this0
@@ -134,7 +137,10 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN rand() as res
+                CALL (this) {
+                  RETURN rand() as res
+                }
+                RETURN res
               }
               WITH res AS this0
               RETURN this0 AS var1
@@ -164,7 +170,10 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN rand() as res
+                CALL (this) {
+                  RETURN rand() as res
+                }
+                RETURN res
               }
               WITH res AS this0
               RETURN this0 AS var1
@@ -199,7 +208,10 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN rand() as res
+                CALL (this) {
+                  RETURN rand() as res
+                }
+                RETURN res
               }
               WITH res AS this0
               RETURN this0 AS var1
@@ -243,14 +255,20 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (a:Actor)
+                CALL (this) {
+                  MATCH (a:Actor)
+                  RETURN a
+                }
                 RETURN a
               }
               WITH a AS this0
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (m:Movie {title: $param0})
+                  CALL (this) {
+                    MATCH (m:Movie {title: $param0})
+                    RETURN m
+                  }
                   RETURN m
                 }
                 WITH m AS this1
@@ -299,28 +317,40 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (a:Actor)
+                CALL (this) {
+                  MATCH (a:Actor)
+                  RETURN a
+                }
                 RETURN a
               }
               WITH a AS this0
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (m:Movie {title: $param0})
+                  CALL (this) {
+                    MATCH (m:Movie {title: $param0})
+                    RETURN m
+                  }
                   RETURN m
                 }
                 WITH m AS this1
                 CALL (this1) {
                   CALL (this1) {
                     WITH this1 AS this
-                    MATCH (a:Actor)
+                    CALL (this) {
+                      MATCH (a:Actor)
+                      RETURN a
+                    }
                     RETURN a
                   }
                   WITH a AS this2
                   CALL (this2) {
                     CALL (this2) {
                       WITH this2 AS this
-                      MATCH (m:Movie {title: $param1})
+                      CALL (this) {
+                        MATCH (m:Movie {title: $param1})
+                        RETURN m
+                      }
                       RETURN m
                     }
                     WITH m AS this3
@@ -370,14 +400,20 @@ describe("Cypher directive", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (a:Actor)
+                CALL (this) {
+                  MATCH (a:Actor)
+                  RETURN a
+                }
                 RETURN a
               }
               WITH a AS this0
               CALL (this0) {
                 CALL (this0) {
                   WITH this0 AS this
-                  MATCH (m:Movie {title: $param0})
+                  CALL (this) {
+                    MATCH (m:Movie {title: $param0})
+                    RETURN m
+                  }
                   RETURN m
                 }
                 WITH m AS this1
@@ -439,7 +475,7 @@ describe("Cypher directive", () => {
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
                 "CYPHER 25
-                CALL {
+                CALL () {
                   MATCH (m:Movie {title: $param0})
                   RETURN m
                 }
@@ -502,7 +538,7 @@ describe("Cypher directive", () => {
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
                 "CYPHER 25
-                CALL {
+                CALL () {
                   MATCH (m:Movie {title: $param0})
                   RETURN m
                 }
@@ -568,7 +604,10 @@ describe("Cypher directive", () => {
                 CALL (this) {
                   CALL (this) {
                     WITH this AS this
-                    MATCH (m:Movie {title: $param0})
+                    CALL (this) {
+                      MATCH (m:Movie {title: $param0})
+                      RETURN m
+                    }
                     RETURN m
                   }
                   WITH m AS this0

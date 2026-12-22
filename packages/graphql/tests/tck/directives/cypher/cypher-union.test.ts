@@ -129,7 +129,7 @@ describe("Cypher directive on union", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (n)
               WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
               RETURN n
@@ -174,7 +174,7 @@ describe("Cypher directive on union", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (n)
               WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
               RETURN n
@@ -233,7 +233,7 @@ describe("Cypher directive on union", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (n)
               WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
               RETURN n
@@ -260,14 +260,20 @@ describe("Cypher directive on union", () => {
                 CALL (this0) {
                   CALL (this0) {
                     WITH this0 AS this
-                    MATCH (a:Actor)
+                    CALL (this) {
+                      MATCH (a:Actor)
+                      RETURN a
+                    }
                     RETURN a
                   }
                   WITH a AS this5
                   CALL (this5) {
                     CALL (this5) {
                       WITH this5 AS this
-                      MATCH (m:Movie {title: $param2})
+                      CALL (this) {
+                        MATCH (m:Movie {title: $param2})
+                        RETURN m
+                      }
                       RETURN m
                     }
                     WITH m AS this6
@@ -312,7 +318,7 @@ describe("Cypher directive on union", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (n)
               WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
               RETURN n
@@ -358,7 +364,7 @@ describe("Cypher directive on union", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (n)
               WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
               RETURN n
@@ -418,7 +424,7 @@ describe("Cypher directive on union", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (n)
               WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
               RETURN n
@@ -445,14 +451,20 @@ describe("Cypher directive on union", () => {
                 CALL (this0) {
                   CALL (this0) {
                     WITH this0 AS this
-                    MATCH (a:Actor)
+                    CALL (this) {
+                      MATCH (a:Actor)
+                      RETURN a
+                    }
                     RETURN a
                   }
                   WITH a AS this5
                   CALL (this5) {
                     CALL (this5) {
                       WITH this5 AS this
-                      MATCH (m:Movie {title: $param2})
+                      CALL (this) {
+                        MATCH (m:Movie {title: $param2})
+                        RETURN m
+                      }
                       RETURN m
                     }
                     WITH m AS this6
@@ -512,8 +524,11 @@ describe("Cypher directive on union", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (n)
-                WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
+                CALL (this) {
+                  MATCH (n)
+                  WHERE (n:TVShow OR n:Movie) AND ($param0 IS NULL OR n.title = $param0)
+                  RETURN n
+                }
                 RETURN n
               }
               WITH n AS this0
@@ -538,14 +553,20 @@ describe("Cypher directive on union", () => {
                   CALL (this0) {
                     CALL (this0) {
                       WITH this0 AS this
-                      MATCH (a:Actor)
+                      CALL (this) {
+                        MATCH (a:Actor)
+                        RETURN a
+                      }
                       RETURN a
                     }
                     WITH a AS this5
                     CALL (this5) {
                       CALL (this5) {
                         WITH this5 AS this
-                        MATCH (m:Movie {title: $param2})
+                        CALL (this) {
+                          MATCH (m:Movie {title: $param2})
+                          RETURN m
+                        }
                         RETURN m
                       }
                       WITH m AS this6

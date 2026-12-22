@@ -51,8 +51,11 @@ describe("cypher directive filtering", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                WITH this
-                RETURN this.title AS s
+                CALL (this) {
+                  WITH this
+                  RETURN this.title AS s
+                }
+                RETURN s
               }
               WITH s AS this0
               RETURN this0 AS var1
@@ -62,8 +65,11 @@ describe("cypher directive filtering", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                WITH this
-                RETURN this.title AS s
+                CALL (this) {
+                  WITH this
+                  RETURN this.title AS s
+                }
+                RETURN s
               }
               WITH s AS this2
               RETURN this2 AS var3
@@ -129,7 +135,10 @@ describe("cypher directive filtering", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN \\"hello world!\\" AS s
+                CALL (this) {
+                  RETURN \\"hello world!\\" AS s
+                }
+                RETURN s
               }
               WITH s AS this0
               RETURN this0 AS var1

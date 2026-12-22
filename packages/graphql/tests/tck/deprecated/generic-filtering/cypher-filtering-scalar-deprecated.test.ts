@@ -42,8 +42,11 @@ describe("cypher directive filtering - deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (m:Movie)
-                RETURN count(m) as c
+                CALL (this) {
+                  MATCH (m:Movie)
+                  RETURN count(m) as c
+                }
+                RETURN c
               }
               WITH c AS this0
               RETURN this0 AS var1
@@ -53,8 +56,11 @@ describe("cypher directive filtering - deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (m:Movie)
-                RETURN count(m) as c
+                CALL (this) {
+                  MATCH (m:Movie)
+                  RETURN count(m) as c
+                }
+                RETURN c
               }
               WITH c AS this2
               RETURN this2 AS var3
@@ -108,8 +114,11 @@ describe("cypher directive filtering - deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (m:Movie)
-                RETURN count(m) as c
+                CALL (this) {
+                  MATCH (m:Movie)
+                  RETURN count(m) as c
+                }
+                RETURN c
               }
               WITH c AS this0
               RETURN this0 AS var1
@@ -119,8 +128,11 @@ describe("cypher directive filtering - deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (m:Movie)
-                RETURN count(m) as c
+                CALL (this) {
+                  MATCH (m:Movie)
+                  RETURN count(m) as c
+                }
+                RETURN c
               }
               WITH c AS this2
               RETURN this2 AS var3
@@ -174,8 +186,11 @@ describe("cypher directive filtering - deprecated", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (m:Movie)
-                RETURN count(m) as c
+                CALL (this) {
+                  MATCH (m:Movie)
+                  RETURN count(m) as c
+                }
+                RETURN c
               }
               WITH c AS this0
               RETURN this0 AS var1

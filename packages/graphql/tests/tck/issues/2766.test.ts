@@ -60,7 +60,10 @@ describe("https://github.com/neo4j/graphql/issues/2766", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[]-(m:Movie {title: $param0})
+                CALL (this) {
+                  MATCH (this)-[]-(m:Movie {title: $param0})
+                  RETURN m
+                }
                 RETURN m
               }
               WITH m AS this0
@@ -70,7 +73,10 @@ describe("https://github.com/neo4j/graphql/issues/2766", () => {
                 CALL (this2) {
                   CALL (this2) {
                     WITH this2 AS this
-                    MATCH (this)-[]-(m:Movie {title: $param1})
+                    CALL (this) {
+                      MATCH (this)-[]-(m:Movie {title: $param1})
+                      RETURN m
+                    }
                     RETURN m
                   }
                   WITH m AS this3

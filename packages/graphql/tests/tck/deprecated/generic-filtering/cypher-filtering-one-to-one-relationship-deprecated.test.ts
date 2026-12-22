@@ -56,7 +56,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:ACTED_IN]->(actor:Actor)
+                CALL (this) {
+                  MATCH (this)-[:ACTED_IN]->(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this0
@@ -124,7 +127,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:ACTED_IN]->(actor:Actor)
+                CALL (this) {
+                  MATCH (this)-[:ACTED_IN]->(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this0
@@ -201,7 +207,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this0
@@ -213,7 +222,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this2
@@ -278,7 +290,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this0
@@ -348,7 +363,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                CALL (this) {
+                  MATCH (this)<-[:ACTED_IN]-(actor:Actor)
+                  RETURN actor
+                }
                 RETURN actor
               }
               WITH actor AS this0
@@ -434,7 +452,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -446,14 +467,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -463,7 +490,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -552,7 +582,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -564,14 +597,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -581,7 +620,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -669,7 +711,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -681,14 +726,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -698,7 +749,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -786,7 +840,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -798,14 +855,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -815,7 +878,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -904,7 +970,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -916,14 +985,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -933,7 +1008,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -1022,7 +1100,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -1034,14 +1115,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -1051,7 +1138,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -1139,7 +1229,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -1151,14 +1244,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -1168,7 +1267,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -1256,7 +1358,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -1268,14 +1373,20 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this3
@@ -1285,7 +1396,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this5
@@ -1376,7 +1490,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this0
@@ -1388,7 +1505,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)-[:DIRECTED]->(movie:Movie)
+                CALL (this) {
+                  MATCH (this)-[:DIRECTED]->(movie:Movie)
+                  RETURN movie
+                }
                 RETURN movie
               }
               WITH movie AS this2
@@ -1401,7 +1521,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
                   CALL (this6) {
                     CALL (this6) {
                       WITH this6 AS this
-                      MATCH (this)<-[:DIRECTED]-(director:Person)
+                      CALL (this) {
+                        MATCH (this)<-[:DIRECTED]-(director:Person)
+                        RETURN director
+                      }
                       RETURN director
                     }
                     WITH director AS this7
@@ -1417,7 +1540,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
               CALL (this2) {
                 CALL (this2) {
                   WITH this2 AS this
-                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  CALL (this) {
+                    MATCH (this)<-[:DIRECTED]-(director:Person)
+                    RETURN director
+                  }
                   RETURN director
                 }
                 WITH director AS this11
@@ -1494,7 +1620,10 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH (this)<-[:DIRECTED]-(director:Person)
+                CALL (this) {
+                  MATCH (this)<-[:DIRECTED]-(director:Person)
+                  RETURN director
+                }
                 RETURN director
               }
               WITH director AS this0

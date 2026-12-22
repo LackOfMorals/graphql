@@ -72,7 +72,10 @@ describe("cypher directive in relationship properties", () => {
                 CALL (this0) {
                   CALL (this0) {
                     WITH this0 AS this
-                    RETURN this.screenTimeMinutes / 60 AS c
+                    CALL (this) {
+                      RETURN this.screenTimeMinutes / 60 AS c
+                    }
+                    RETURN c
                   }
                   WITH c AS this2
                   RETURN this2 AS var3

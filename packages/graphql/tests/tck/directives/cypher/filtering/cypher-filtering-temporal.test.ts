@@ -42,7 +42,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN datetime(\\"2024-09-03T15:30:00Z\\") AS t
+                CALL (this) {
+                  RETURN datetime(\\"2024-09-03T15:30:00Z\\") AS t
+                }
+                RETURN t
               }
               WITH t AS this0
               RETURN this0 AS var1
@@ -52,7 +55,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN datetime(\\"2024-09-03T15:30:00Z\\") AS t
+                CALL (this) {
+                  RETURN datetime(\\"2024-09-03T15:30:00Z\\") AS t
+                }
+                RETURN t
               }
               WITH t AS this2
               RETURN this2 AS var3
@@ -100,7 +106,10 @@ describe("cypher directive filtering - Auth", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                RETURN duration('P14DT16H12M') AS d
+                CALL (this) {
+                  RETURN duration('P14DT16H12M') AS d
+                }
+                RETURN d
               }
               WITH d AS this0
               RETURN this0 AS var1

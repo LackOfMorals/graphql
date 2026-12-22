@@ -254,9 +254,12 @@ describe("https://github.com/neo4j/graphql/issues/2189", () => {
             CALL (create_this1) {
               CALL (create_this1) {
                 WITH create_this1 AS this
-                OPTIONAL MATCH (this)<-[:TEST_RELATIONSHIP]-(t:Test_Feedback)
+                CALL (this) {
+                  OPTIONAL MATCH (this)<-[:TEST_RELATIONSHIP]-(t:Test_Feedback)
+                  RETURN t
+                  LIMIT 1
+                }
                 RETURN t
-                LIMIT 1
               }
               WITH t AS create_this6
               WITH create_this6 { .bool, .str, .int, .uuid } AS create_this6

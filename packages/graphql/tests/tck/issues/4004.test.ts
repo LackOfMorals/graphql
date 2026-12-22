@@ -53,8 +53,11 @@ describe("https://github.com/neo4j/graphql/issues/4004", () => {
             CALL (this) {
               CALL (this) {
                 WITH this AS this
-                MATCH(this)<-[:IN_SERIES]-(episode:Episode)
-                RETURN episode as n LIMIT $param0[0]
+                CALL (this) {
+                  MATCH(this)<-[:IN_SERIES]-(episode:Episode)
+                  RETURN episode as n LIMIT $param0[0]
+                }
+                RETURN n
               }
               WITH n AS this0
               WITH this0 { .id } AS this0

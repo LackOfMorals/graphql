@@ -309,7 +309,7 @@ describe("Batch Create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Movie)
               SET this0.id = $param0
               WITH *

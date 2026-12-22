@@ -288,7 +288,7 @@ describe("https://github.com/neo4j/graphql/issues/7293", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Country)
               SET
                 this0.code = $param0,

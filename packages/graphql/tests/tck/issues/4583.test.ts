@@ -75,7 +75,7 @@ describe("https://github.com/neo4j/graphql/issues/4583", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Actor)
               SET this0.name = $param0
               WITH *
@@ -145,7 +145,7 @@ describe("https://github.com/neo4j/graphql/issues/4583", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Actor)
               SET this0.name = $param0
               WITH *
@@ -221,7 +221,7 @@ describe("https://github.com/neo4j/graphql/issues/4583", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Actor)
               SET this0.name = $param0
               WITH *

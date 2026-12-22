@@ -41,7 +41,7 @@ describe("Cypher Aggregations Time", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.createdAt)} AS var0
@@ -71,7 +71,7 @@ describe("Cypher Aggregations Time", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {max: max(this.createdAt)} AS var0
@@ -102,7 +102,7 @@ describe("Cypher Aggregations Time", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.createdAt), max: max(this.createdAt)} AS var0

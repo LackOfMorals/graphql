@@ -61,19 +61,19 @@ describe("Cypher Aggregations Many while Alias fields", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Film)
               WITH DISTINCT this
               ORDER BY size(this.title) DESC
               WITH collect(this.title) AS list
               RETURN {_longest: head(list), _shortest: last(list)} AS var0
             }
-            CALL {
+            CALL () {
               MATCH (this:Film)
               WITH DISTINCT this
               RETURN {_min: min(this.imdbRating), _max: max(this.imdbRating), _average: avg(this.imdbRating)} AS var1
             }
-            CALL {
+            CALL () {
               MATCH (this:Film)
               WITH DISTINCT this
               RETURN {_min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), _max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2
@@ -113,19 +113,19 @@ describe("Cypher Aggregations Many while Alias fields", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Actor&Person&Alien)
               WITH DISTINCT this
               ORDER BY size(this.name) DESC
               WITH collect(this.name) AS list
               RETURN {_longest: head(list), _shortest: last(list)} AS var0
             }
-            CALL {
+            CALL () {
               MATCH (this:Actor&Person&Alien)
               WITH DISTINCT this
               RETURN {_min: min(this.imdbRating), _max: max(this.imdbRating), _average: avg(this.imdbRating)} AS var1
             }
-            CALL {
+            CALL () {
               MATCH (this:Actor&Person&Alien)
               WITH DISTINCT this
               RETURN {_min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), _max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2

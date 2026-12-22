@@ -129,12 +129,10 @@ describe("Field Level Aggregations Edge Filters", () => {
                 RETURN collect(edge) AS edges
               }
               CALL (this) {
-                CALL {
-                  WITH this
+                CALL (this) {
                   MATCH (this)-[this4:ACTED_IN]->(this5:Movie)
                   RETURN this5 AS node, this4 AS edge
                   UNION
-                  WITH this
                   MATCH (this)-[this6:ACTED_IN]->(this7:Series)
                   RETURN this7 AS node, this6 AS edge
                 }

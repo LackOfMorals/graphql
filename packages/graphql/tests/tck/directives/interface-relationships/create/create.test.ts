@@ -77,7 +77,7 @@ describe("Interface Relationships - Create create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Actor)
               SET this0.name = $param0
               WITH *

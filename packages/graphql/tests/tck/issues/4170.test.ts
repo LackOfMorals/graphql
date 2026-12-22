@@ -149,7 +149,7 @@ describe("https://github.com/neo4j/graphql/issues/4170", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Tenant)
               SET this0.id = randomUUID()
               WITH *

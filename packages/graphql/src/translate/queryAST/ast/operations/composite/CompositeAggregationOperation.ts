@@ -28,7 +28,7 @@ export class CompositeAggregationOperation extends Operation {
     protected authFilters: AuthorizationFilters[] = [];
 
     protected filters: Filter[] = [];
-    private addWith: boolean = true;
+    private importParent: boolean = true;
     private aggregationProjectionMap: Cypher.Map = new Cypher.Map();
     private nodeMap = new Cypher.Map();
     private edgeMap = new Cypher.Map();
@@ -110,8 +110,8 @@ export class CompositeAggregationOperation extends Operation {
         return field.getAggregationProjection(target, returnVariable);
     }
 
-    private transpileAggregationOperation(context: QueryASTContext, addWith = true): OperationTranspileResult {
-        this.addWith = addWith;
+    private transpileAggregationOperation(context: QueryASTContext, importParent = true): OperationTranspileResult {
+        this.importParent = importParent;
 
         const fieldSubqueries = this.createSubqueries(this.fields, context, this.aggregationProjectionMap);
 
@@ -202,14 +202,10 @@ export class CompositeAggregationOperation extends Operation {
                 c.setAttachedTo("node");
             }
 
-            let clauses = c.getSubqueries(context);
-
-            if (parentNode && this.addWith) {
-                clauses = clauses.map((sq) => Cypher.utils.concat(new Cypher.With(parentNode), sq));
-            }
-            return clauses;
+            return c.getSubqueries(context);
         });
 
-        return new Cypher.Call(new Cypher.Union(...nestedSubqueries));
+        const importedVariables = parentNode && this.importParent ? [parentNode] : [];
+        return new Cypher.Call(new Cypher.Union(...nestedSubqueries), importedVariables);
     }
 }

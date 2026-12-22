@@ -44,9 +44,9 @@ describe("Cypher Aggregations DateTime", () => {
             CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
-              RETURN {min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var0
+              RETURN {min: head([var0 IN [datetime(toString(min(this.createdAt)))] WHERE var0 IS NOT NULL | toString(datetime({datetime: var0, timezone: var0.offset}))])} AS var1
             }
-            RETURN {aggregate: {node: {createdAt: var0}}} AS this"
+            RETURN {aggregate: {node: {createdAt: var1}}} AS this"
         `);
 
         expect(formatParams(result.params)).toMatchInlineSnapshot(`"{}"`);
@@ -74,9 +74,9 @@ describe("Cypher Aggregations DateTime", () => {
             CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
-              RETURN {max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var0
+              RETURN {max: head([var0 IN [datetime(toString(max(this.createdAt)))] WHERE var0 IS NOT NULL | toString(datetime({datetime: var0, timezone: var0.offset}))])} AS var1
             }
-            RETURN {aggregate: {node: {createdAt: var0}}} AS this"
+            RETURN {aggregate: {node: {createdAt: var1}}} AS this"
         `);
 
         expect(formatParams(result.params)).toMatchInlineSnapshot(`"{}"`);
@@ -105,9 +105,9 @@ describe("Cypher Aggregations DateTime", () => {
             CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
-              RETURN {min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var0
+              RETURN {min: head([var0 IN [datetime(toString(min(this.createdAt)))] WHERE var0 IS NOT NULL | toString(datetime({datetime: var0, timezone: var0.offset}))]), max: head([var1 IN [datetime(toString(max(this.createdAt)))] WHERE var1 IS NOT NULL | toString(datetime({datetime: var1, timezone: var1.offset}))])} AS var2
             }
-            RETURN {aggregate: {node: {createdAt: var0}}} AS this"
+            RETURN {aggregate: {node: {createdAt: var2}}} AS this"
         `);
 
         expect(formatParams(result.params)).toMatchInlineSnapshot(`"{}"`);

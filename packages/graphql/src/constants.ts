@@ -13,7 +13,7 @@ export const AUTH_UNAUTHENTICATED_ERROR = "@neo4j/graphql/UNAUTHENTICATED";
 export const MIN_NEO4J_VERSION = "2026.11";
 /** The only Cypher version the library generates and runs (ADR-0001). */
 export const CYPHER_VERSION = "25";
-export const REQUIRED_APOC_FUNCTIONS = ["apoc.util.validatePredicate", "apoc.date.convertFormat"];
+export const REQUIRED_APOC_FUNCTIONS = ["apoc.util.validatePredicate"];
 export const AUTHORIZATION_UNAUTHENTICATED = "Unauthenticated";
 export const DEBUG_ALL = `${DEBUG_PREFIX}:*`;
 export const DEBUG_AUTH = `${DEBUG_PREFIX}:auth`;

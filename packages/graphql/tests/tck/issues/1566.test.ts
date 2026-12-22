@@ -31,7 +31,7 @@ describe("https://github.com/neo4j/graphql/issues/1566", () => {
                 hasFeedItems(limit: Int = 10, page: Int = 0): [FeedItem!]!
                     @cypher(
                         statement: """
-                        Match(this)-[:COMMUNITY_CONTENTPIECE_HASCONTENTPIECES|:COMMUNITY_PROJECT_HASASSOCIATEDPROJECTS]-(pag)
+                        Match(this)-[:COMMUNITY_CONTENTPIECE_HASCONTENTPIECES|COMMUNITY_PROJECT_HASASSOCIATEDPROJECTS]-(pag)
                            return pag SKIP ($limit * $pageIndex) LIMIT $limit
                         """
                         columnName: "pag"
@@ -72,7 +72,7 @@ describe("https://github.com/neo4j/graphql/issues/1566", () => {
               CALL (this) {
                 WITH this AS this
                 CALL (this) {
-                  Match(this)-[:COMMUNITY_CONTENTPIECE_HASCONTENTPIECES|:COMMUNITY_PROJECT_HASASSOCIATEDPROJECTS]-(pag)
+                  Match(this)-[:COMMUNITY_CONTENTPIECE_HASCONTENTPIECES|COMMUNITY_PROJECT_HASASSOCIATEDPROJECTS]-(pag)
                      return pag SKIP ($param1 * $pageIndex) LIMIT $param1
                 }
                 RETURN pag

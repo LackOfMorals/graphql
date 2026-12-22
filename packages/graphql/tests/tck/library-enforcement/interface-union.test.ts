@@ -132,10 +132,10 @@ describe("interface and union targets (flag on)", () => {
           WITH *
           DETACH DELETE this
           WITH collect(var1) AS var4, collect(var3) AS var5, collect(this) AS var6
-          CALL apoc.util.validate(any(this7 IN apoc.coll.flatten(var4, true) WHERE (NOT (this7 IN apoc.coll.flatten(var6, true)) AND COUNT {
+          CALL apoc.util.validate(any(this7 IN coll.flatten(var4, 2147483647) WHERE (NOT (this7 IN coll.flatten(var6, 2147483647)) AND COUNT {
             (this7)-[:FAVOURITE]->(this8)
           } <> 1)), '@neo4j/graphql/RELATIONSHIP-REQUIREDPerson.favourite must have exactly one relationship', [0])
-          CALL apoc.util.validate(any(this9 IN apoc.coll.flatten(var5, true) WHERE (NOT (this9 IN apoc.coll.flatten(var6, true)) AND COUNT {
+          CALL apoc.util.validate(any(this9 IN coll.flatten(var5, 2147483647) WHERE (NOT (this9 IN coll.flatten(var6, 2147483647)) AND COUNT {
             (this9)-[:FEATURED]->(this10)
           } <> 1)), '@neo4j/graphql/RELATIONSHIP-REQUIREDPerson.featured must have exactly one relationship', [0])"
         `);

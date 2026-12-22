@@ -61,7 +61,7 @@ describe("Cypher -> fulltext -> Auth", () => {
 
         const token = createBearerToken(secret, { sub });
 
-        const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5" });
+        const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
@@ -132,7 +132,7 @@ describe("Cypher -> fulltext -> Auth", () => {
 
         const token = createBearerToken(secret, { sub });
 
-        const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5" });
+        const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
@@ -204,7 +204,7 @@ describe("Cypher -> fulltext -> Auth", () => {
 
         const token = createBearerToken(secret, { sub });
 
-        const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5" });
+        const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
@@ -284,7 +284,7 @@ describe("Cypher -> fulltext -> Auth", () => {
 
         const token = createBearerToken(secret, { sub });
 
-        const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5" });
+        const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
@@ -361,7 +361,7 @@ describe("Cypher -> fulltext -> Auth", () => {
 
         const token = createBearerToken(secret, { sub });
 
-        const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5" });
+        const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
@@ -445,7 +445,7 @@ describe("Cypher -> fulltext -> Auth", () => {
 
         const token = createBearerToken(secret, { sub });
 
-        const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5" });
+        const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
@@ -523,7 +523,7 @@ describe("Cypher -> fulltext -> Auth", () => {
 
         const token = createBearerToken(secret, { sub });
 
-        const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5" });
+        const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25

@@ -233,7 +233,7 @@ describe("checkNeo4jCompat", () => {
                 records: [
                     {
                         toObject: () => ({
-                            version: "20.1.1",
+                            version: "2030.01.0",
                             functions: REQUIRED_APOC_FUNCTIONS,
                         }),
                     },
@@ -252,7 +252,7 @@ describe("checkNeo4jCompat", () => {
         };
 
         await expect(
-            checkNeo4jCompat({ driver: fakeDriver, dbInfo: new Neo4jDatabaseInfo("20.1.1") })
+            checkNeo4jCompat({ driver: fakeDriver, dbInfo: new Neo4jDatabaseInfo("2030.01.0") })
         ).resolves.not.toThrow();
     });
 

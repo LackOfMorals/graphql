@@ -8,6 +8,7 @@ import { graphql } from "graphql";
 import type { IncomingMessage } from "http";
 import type { Neo4jGraphQL } from "../../../../src";
 import { Neo4jDatabaseInfo } from "../../../../src/classes/Neo4jDatabaseInfo";
+import { MIN_NEO4J_VERSION } from "../../../../src/constants";
 import { DriverBuilder } from "../../../utils/builders/driver-builder";
 
 // TODO: improve this so only `graphql(graphqlArgs)` is tested
@@ -17,12 +18,11 @@ export async function translateQuery(
     options?: {
         req?: IncomingMessage;
         variableValues?: Record<string, any>;
-        neo4jVersion?: string;
         contextValues?: Record<string, any>;
     }
 ): Promise<{ cypher: string; params: Record<string, any> }> {
     const driverBuilder = new DriverBuilder();
-    const neo4jDatabaseInfo = new Neo4jDatabaseInfo(options?.neo4jVersion ?? "4.4");
+    const neo4jDatabaseInfo = new Neo4jDatabaseInfo(MIN_NEO4J_VERSION);
     let contextValue: Record<string, any> = { driver: driverBuilder.instance(), neo4jDatabaseInfo };
     if (options?.req) {
         contextValue.req = options.req;

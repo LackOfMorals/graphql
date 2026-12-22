@@ -28,10 +28,9 @@ import { validateUserDefinition } from "../schema/validation/schema-validation";
 import type { ContextFeatures, Neo4jFeaturesSettings, Neo4jGraphQLSubscriptionsEngine } from "../types";
 import { asArray } from "../utils/utils";
 import { ComplexityEstimatorHelper } from "./ComplexityEstimatorHelper";
-import type { ExecutorConstructorParam, Neo4jGraphQLSessionConfig } from "./Executor";
-import { Executor } from "./Executor";
+import type { Neo4jGraphQLSessionConfig } from "./Executor";
 import type { Neo4jDatabaseInfo } from "./Neo4jDatabaseInfo";
-import { getNeo4jDatabaseInfo } from "./Neo4jDatabaseInfo";
+import { probeNeo4jDatabaseInfo } from "./Neo4jDatabaseInfo";
 import { Neo4jGraphQLAuthorization } from "./authorization/Neo4jGraphQLAuthorization";
 import { Neo4jGraphQLSubscriptionsCDCEngine } from "./subscription/Neo4jGraphQLSubscriptionsCDCEngine";
 import { assertIndexesAndConstraints } from "./utils/asserts-indexes-and-constraints";
@@ -69,6 +68,7 @@ class Neo4jGraphQL {
     private subscriptionInit?: Promise<void>;
 
     private dbInfo?: Neo4jDatabaseInfo;
+    private databaseCheck?: Promise<void>;
 
     private authorization?: Neo4jGraphQLAuthorization;
 
@@ -103,6 +103,7 @@ class Neo4jGraphQL {
     }
 
     public async getExecutableSchema(): Promise<GraphQLSchema> {
+        await this.checkConfiguredDatabase();
         if (!this.executableSchema) {
             this.executableSchema = this.generateExecutableSchema();
 
@@ -113,6 +114,7 @@ class Neo4jGraphQL {
     }
 
     public async getSubgraphSchema(): Promise<GraphQLSchema> {
+        await this.checkConfiguredDatabase();
         if (!this.subgraphSchema) {
             this.subgraphSchema = this.generateSubgraphSchema().catch((err: Error) => {
                 console.error("Error", err);
@@ -300,12 +302,19 @@ class Neo4jGraphQL {
     }
 
     private async getNeo4jDatabaseInfo(driver: Driver, sessionConfig?: SessionConfig): Promise<Neo4jDatabaseInfo> {
-        const executorConstructorParam: ExecutorConstructorParam = {
-            executionContext: driver,
-            sessionConfig,
-        };
+        return probeNeo4jDatabaseInfo(driver, sessionConfig);
+    }
 
-        return getNeo4jDatabaseInfo(new Executor(executorConstructorParam));
+    /**
+     * Runs `checkNeo4jCompat()` once when a schema is first built, against the driver passed to the constructor (ADR-0001).
+     * Without a constructor driver there is no database to check yet: call `checkNeo4jCompat({ driver })` yourself.
+     */
+    private checkConfiguredDatabase(): Promise<void> {
+        if (!this.driver) {
+            return Promise.resolve();
+        }
+        this.databaseCheck ??= this.checkNeo4jCompat();
+        return this.databaseCheck;
     }
 
     private wrapResolvers(resolvers: NonNullable<IExecutableSchemaDefinition["resolvers"]>) {

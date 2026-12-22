@@ -5,6 +5,7 @@
 
 import * as semver from "semver";
 import { DBMS_COMPONENTS_QUERY } from "../constants";
+import type { Driver, SessionConfig } from "neo4j-driver";
 import type { Executor } from "./Executor";
 
 export type Neo4jEdition = "enterprise" | "community";
@@ -51,7 +52,7 @@ export class Neo4jDatabaseInfo {
     }
 
     lte(version: string) {
-        return semver.lt(this.version, this.toSemVer(version));
+        return semver.lte(this.version, this.toSemVer(version));
     }
 
     isAura(): boolean {
@@ -60,8 +61,29 @@ export class Neo4jDatabaseInfo {
 }
 
 export async function getNeo4jDatabaseInfo(executor: Executor): Promise<Neo4jDatabaseInfo> {
-    const { records } = await executor.execute(DBMS_COMPONENTS_QUERY as string, {}, "READ");
+    const { records } = await executor.execute(DBMS_COMPONENTS_QUERY, {}, "READ");
     const rawRow = records[0] as any;
     const [rawVersion, edition] = rawRow as [string, Neo4jEdition];
     return new Neo4jDatabaseInfo(rawVersion, edition);
+}
+
+/**
+ * Reads the server version without the `CYPHER 25` prefix. This is the only query the library sends
+ * unprefixed: it must run on any Neo4j version, so the version check can report an unsupported one.
+ */
+export async function probeNeo4jDatabaseInfo(
+    driver: Driver,
+    sessionConfig?: SessionConfig
+): Promise<Neo4jDatabaseInfo> {
+    const session = driver.session({ ...sessionConfig, defaultAccessMode: "READ" });
+    try {
+        const { records } = await session.run<{ version: string; edition: Neo4jEdition }>(DBMS_COMPONENTS_QUERY);
+        const record = records[0];
+        if (!record) {
+            throw new Error("dbms.components() returned no rows");
+        }
+        return new Neo4jDatabaseInfo(record.get("version"), record.get("edition"));
+    } finally {
+        await session.close();
+    }
 }

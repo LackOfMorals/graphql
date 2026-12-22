@@ -47,7 +47,10 @@ describe("https://github.com/neo4j/graphql/issues/4405", () => {
             "CYPHER 25
             MATCH (this:Actor)
             WITH *
-            CALL apoc.util.validate(NOT ($isAuthenticated = true AND size([(this)-[this1:ACTED_IN]->(this0:Movie) WHERE ($param1 IS NOT NULL AND this0.title IN $param1) | 1]) > 0), '@neo4j/graphql/FORBIDDEN', [])
+            CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {
+              MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
+              WHERE ($param1 IS NOT NULL AND this1.title IN $param1)
+            }), '@neo4j/graphql/FORBIDDEN', [])
             RETURN this { .name } AS this"
         `);
 
@@ -113,7 +116,10 @@ describe("https://github.com/neo4j/graphql/issues/4405", () => {
             "CYPHER 25
             MATCH (this:Actor)
             WITH *
-            CALL apoc.util.validate(NOT ($isAuthenticated = true AND size([(this)-[this1:ACTED_IN]->(this0:Movie) WHERE (($param1 IS NOT NULL AND this0.title IN $param1) OR ($param2 IS NOT NULL AND this0.title IN $param2)) | 1]) > 0), '@neo4j/graphql/FORBIDDEN', [])
+            CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {
+              MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
+              WHERE (($param1 IS NOT NULL AND this1.title IN $param1) OR ($param2 IS NOT NULL AND this1.title IN $param2))
+            }), '@neo4j/graphql/FORBIDDEN', [])
             RETURN this { .name } AS this"
         `);
 

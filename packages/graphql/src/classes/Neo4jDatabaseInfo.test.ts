@@ -20,4 +20,10 @@ describe("Neo4jDatabaseInfo", () => {
         const dbInfo = new Neo4jDatabaseInfo("2025.01.0-aura", "enterprise");
         expect(dbInfo).toBeInstanceOf(Neo4jDatabaseInfo);
     });
+
+    test("lte includes the version itself", () => {
+        const dbInfo = new Neo4jDatabaseInfo("2026.11.0", "enterprise");
+        expect(dbInfo.lte("2026.11")).toBe(true);
+        expect(dbInfo.lte("2026.10")).toBe(false);
+    });
 });

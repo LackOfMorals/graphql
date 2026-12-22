@@ -36,6 +36,7 @@ import { Neo4jGraphQLSubscriptionsCDCEngine } from "./subscription/Neo4jGraphQLS
 import { assertIndexesAndConstraints } from "./utils/asserts-indexes-and-constraints";
 import { type ValidateDataResult, validateData } from "./utils/validate-data";
 import { generateResolverComposition } from "./utils/generate-resolvers-composition";
+import { collectCypherStatements, verifyCypherStatements } from "./utils/verify-cypher-statements";
 import checkNeo4jCompat from "./utils/verify-database";
 
 type TypeDefinitions = string | DocumentNode | TypeDefinitions[] | (() => TypeDefinitions);
@@ -69,6 +70,7 @@ class Neo4jGraphQL {
 
     private dbInfo?: Neo4jDatabaseInfo;
     private databaseCheck?: Promise<void>;
+    private cypherStatementsCheck?: Promise<void>;
 
     private authorization?: Neo4jGraphQLAuthorization;
 
@@ -110,7 +112,9 @@ class Neo4jGraphQL {
             await this.subscriptionMechanismSetup();
         }
 
-        return this.executableSchema;
+        const schema = await this.executableSchema;
+        await this.checkConfiguredCypherStatements();
+        return schema;
     }
 
     public async getSubgraphSchema(): Promise<GraphQLSchema> {
@@ -124,7 +128,9 @@ class Neo4jGraphQL {
             await this.subscriptionMechanismSetup();
         }
 
-        return this.subgraphSchema;
+        const schema = await this.subgraphSchema;
+        await this.checkConfiguredCypherStatements();
+        return schema;
     }
 
     public async checkNeo4jCompat({
@@ -315,6 +321,22 @@ class Neo4jGraphQL {
         }
         this.databaseCheck ??= this.checkNeo4jCompat();
         return this.databaseCheck;
+    }
+
+    /** Compiles every `@cypher` statement as Cypher 25 once, after the schema model is built (ADR-0001). */
+    private checkConfiguredCypherStatements(): Promise<void> {
+        if (!this.driver) {
+            return Promise.resolve();
+        }
+        const schemaModel = this.schemaModel;
+        if (!schemaModel) {
+            throw new Error("The schema model must be built before its @cypher statements are checked");
+        }
+        this.cypherStatementsCheck ??= verifyCypherStatements({
+            driver: this.driver,
+            sites: collectCypherStatements(schemaModel),
+        });
+        return this.cypherStatementsCheck;
     }
 
     private wrapResolvers(resolvers: NonNullable<IExecutableSchemaDefinition["resolvers"]>) {

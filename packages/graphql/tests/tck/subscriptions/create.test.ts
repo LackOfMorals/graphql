@@ -444,7 +444,7 @@ describe("Subscriptions metadata on create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Movie)
               SET this0.title = $param0
               WITH *
@@ -584,7 +584,7 @@ describe("Subscriptions metadata on create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Movie)
               SET this0.title = $param0
               WITH *

@@ -157,7 +157,7 @@ export class ConnectionReadOperation extends Operation {
             if (!isTopLevel) {
                 return new Cypher.Call(sq, [context.target]);
             } else {
-                return new Cypher.Call(sq);
+                return new Cypher.Call(sq, []);
             }
         });
 

@@ -339,7 +339,7 @@ describe("required relationships on create (flag on)", () => {
         const result = await translateQuery(flagOn, createWithTags);
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
           "CYPHER 25
-          CALL {
+          CALL () {
             CREATE (this0:Person)
             SET this0.name = $param0
             WITH *

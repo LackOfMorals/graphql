@@ -97,7 +97,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Person)
               SET this0.name = $param0
               WITH *

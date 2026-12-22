@@ -41,7 +41,7 @@ describe("Cypher Aggregations Int", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.imdbRating)} AS var0
@@ -71,7 +71,7 @@ describe("Cypher Aggregations Int", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {max: max(this.imdbRating)} AS var0
@@ -101,7 +101,7 @@ describe("Cypher Aggregations Int", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {average: avg(this.imdbRating)} AS var0
@@ -131,7 +131,7 @@ describe("Cypher Aggregations Int", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {sum: sum(this.imdbRating)} AS var0
@@ -164,7 +164,7 @@ describe("Cypher Aggregations Int", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.imdbRating), max: max(this.imdbRating), average: avg(this.imdbRating), sum: sum(this.imdbRating)} AS var0

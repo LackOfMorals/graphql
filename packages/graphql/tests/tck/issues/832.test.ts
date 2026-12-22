@@ -70,7 +70,7 @@ describe("https://github.com/neo4j/graphql/issues/832", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Interaction)
               SET
                 this0.id = randomUUID(),
@@ -200,7 +200,7 @@ describe("https://github.com/neo4j/graphql/issues/832", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Interaction)
               SET
                 this0.id = randomUUID(),
@@ -285,7 +285,7 @@ describe("https://github.com/neo4j/graphql/issues/832", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Interaction)
               SET
                 this0.id = randomUUID(),
@@ -381,7 +381,7 @@ describe("https://github.com/neo4j/graphql/issues/832", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Interaction)
               SET
                 this0.id = randomUUID(),
@@ -541,7 +541,7 @@ describe("https://github.com/neo4j/graphql/issues/832", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Interaction)
               SET
                 this0.id = randomUUID(),

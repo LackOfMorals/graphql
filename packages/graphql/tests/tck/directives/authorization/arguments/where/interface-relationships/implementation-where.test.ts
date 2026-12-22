@@ -638,7 +638,7 @@ describe("Cypher Auth Where", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:User)
               SET
                 this0.id = $param0,
@@ -708,7 +708,7 @@ describe("Cypher Auth Where", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:User)
               SET
                 this0.id = $param0,

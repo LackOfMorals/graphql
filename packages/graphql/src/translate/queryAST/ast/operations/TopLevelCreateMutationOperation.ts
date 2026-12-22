@@ -52,7 +52,7 @@ export class TopLevelCreateMutationOperation extends Operation {
             );
         });
 
-        const unionStatement = new Cypher.Call(new Cypher.Union(...operationQueries));
+        const unionStatement = new Cypher.Call(new Cypher.Union(...operationQueries), []);
         const projection: Cypher.Clause = this.getProjectionClause(context);
         return {
             projectionExpr: context.returnVariable,

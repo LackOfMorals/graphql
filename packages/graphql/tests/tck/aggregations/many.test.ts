@@ -54,19 +54,19 @@ describe("Cypher Aggregations Many", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               ORDER BY size(this.title) DESC
               WITH collect(this.title) AS list
               RETURN {longest: head(list), shortest: last(list)} AS var0
             }
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.imdbRating), max: max(this.imdbRating), average: avg(this.imdbRating)} AS var1
             }
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2

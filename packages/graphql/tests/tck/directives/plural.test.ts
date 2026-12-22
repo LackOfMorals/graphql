@@ -59,7 +59,7 @@ describe("Plural directive", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Tech)
               RETURN {nodes: count(DISTINCT this)} AS var0
             }

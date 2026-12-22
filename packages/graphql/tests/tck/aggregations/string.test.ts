@@ -42,7 +42,7 @@ describe("Cypher Aggregations String", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               ORDER BY size(this.title) DESC
@@ -74,7 +74,7 @@ describe("Cypher Aggregations String", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               ORDER BY size(this.title) DESC
@@ -107,7 +107,7 @@ describe("Cypher Aggregations String", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               ORDER BY size(this.title) DESC
@@ -139,7 +139,7 @@ describe("Cypher Aggregations String", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WHERE this.testId = $param0
               WITH DISTINCT this

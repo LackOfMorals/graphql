@@ -290,7 +290,7 @@ describe("Cypher Create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Movie)
               SET this0.id = $param0
               WITH *
@@ -333,7 +333,7 @@ describe("Cypher Create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Movie)
               SET this0.id = $param0
               WITH *
@@ -389,7 +389,7 @@ describe("Cypher Create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Movie)
               SET this0.id = $param0
               WITH *
@@ -445,7 +445,7 @@ describe("Cypher Create", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               CREATE (this0:Actor)
               SET this0.name = $param0
               WITH *

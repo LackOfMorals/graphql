@@ -41,7 +41,7 @@ describe("Cypher Aggregations Float", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.actorCount)} AS var0
@@ -71,7 +71,7 @@ describe("Cypher Aggregations Float", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {max: max(this.actorCount)} AS var0
@@ -101,7 +101,7 @@ describe("Cypher Aggregations Float", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {average: avg(this.actorCount)} AS var0
@@ -131,7 +131,7 @@ describe("Cypher Aggregations Float", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {sum: sum(this.actorCount)} AS var0
@@ -164,7 +164,7 @@ describe("Cypher Aggregations Float", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.actorCount), max: max(this.actorCount), average: avg(this.actorCount), sum: sum(this.actorCount)} AS var0
@@ -200,11 +200,11 @@ describe("Cypher Aggregations Float", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               RETURN {nodes: count(DISTINCT this)} AS var0
             }
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               WITH DISTINCT this
               RETURN {min: min(this.actorCount), max: max(this.actorCount), average: avg(this.actorCount), sum: sum(this.actorCount)} AS var1

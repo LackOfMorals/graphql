@@ -45,7 +45,7 @@ describe("cypher directive filtering - Aggregation", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               CALL (this) {
                 CALL (this) {
@@ -114,7 +114,7 @@ describe("cypher directive filtering - Aggregation", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               CALL (this) {
                 CALL (this) {
@@ -184,7 +184,7 @@ describe("cypher directive filtering - Aggregation", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               CALL (this) {
                 CALL (this) {
@@ -254,7 +254,7 @@ describe("cypher directive filtering - Aggregation", () => {
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
             "CYPHER 25
-            CALL {
+            CALL () {
               MATCH (this:Movie)
               CALL (this) {
                 CALL (this) {

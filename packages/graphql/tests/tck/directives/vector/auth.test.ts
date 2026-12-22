@@ -67,7 +67,6 @@ describe("Cypher -> vector -> Auth", () => {
             variableValues: {
                 vector: testVector,
             },
-            neo4jVersion: "5",
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
@@ -265,7 +264,6 @@ describe("Cypher -> vector -> Auth", () => {
             variableValues: {
                 vector: testVector,
             },
-            neo4jVersion: "5",
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
@@ -466,7 +464,6 @@ describe("Cypher -> vector -> Auth", () => {
             variableValues: {
                 vector: testVector,
             },
-            neo4jVersion: "5",
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
@@ -672,7 +669,6 @@ describe("Cypher -> vector -> Auth", () => {
             variableValues: {
                 vector: testVector,
             },
-            neo4jVersion: "5",
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
@@ -878,7 +874,6 @@ describe("Cypher -> vector -> Auth", () => {
             variableValues: {
                 vector: testVector,
             },
-            neo4jVersion: "5",
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
@@ -1088,7 +1083,6 @@ describe("Cypher -> vector -> Auth", () => {
             variableValues: {
                 vector: testVector,
             },
-            neo4jVersion: "5",
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
@@ -1292,7 +1286,6 @@ describe("Cypher -> vector -> Auth", () => {
             variableValues: {
                 vector: testVector,
             },
-            neo4jVersion: "5",
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`

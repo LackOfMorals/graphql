@@ -170,11 +170,14 @@ describe("interface relationships with aliased fields", () => {
             "CYPHER 25
             MATCH (this:ProtectedActor)
             WITH *
-            CALL apoc.util.validate(NOT ($isAuthenticated = true AND size([(this)-[this1:ACTED_IN]->(this0) WHERE (($jwt.title IS NOT NULL AND CASE
-              WHEN this0:Movie THEN this0.movieTitle
-              WHEN this0:Series THEN this0.seriesTitle
-              ELSE this0.title
-            END = $jwt.title) AND (this0:Movie OR this0:Series)) | 1]) > 0), '@neo4j/graphql/FORBIDDEN', [])
+            CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {
+              MATCH (this)-[this0:ACTED_IN]->(this1)
+              WHERE (($jwt.title IS NOT NULL AND CASE
+                WHEN this1:Movie THEN this1.movieTitle
+                WHEN this1:Series THEN this1.seriesTitle
+                ELSE this1.title
+              END = $jwt.title) AND (this1:Movie OR this1:Series))
+            }), '@neo4j/graphql/FORBIDDEN', [])
             CALL (this) {
               CALL (*) {
                 WITH *

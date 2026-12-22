@@ -8,6 +8,7 @@ import { graphql } from "graphql";
 import { Neo4jError } from "neo4j-driver";
 import type { Neo4jGraphQL } from "../../../src";
 import { Neo4jDatabaseInfo } from "../../../src/classes/Neo4jDatabaseInfo";
+import { MIN_NEO4J_VERSION } from "../../../src/constants";
 import { DriverBuilder } from "../../utils/builders/driver-builder";
 import { TestHelper } from "../../utils/tests-helper";
 
@@ -25,13 +26,12 @@ export async function translateQuery(
     options?: {
         token?: string;
         variableValues?: Record<string, any>;
-        neo4jVersion?: string;
         contextValues?: Record<string, any>;
         subgraph?: boolean;
     }
 ): Promise<{ cypher: string; params: Record<string, any> }> {
     const driverBuilder = new DriverBuilder();
-    const neo4jDatabaseInfo = new Neo4jDatabaseInfo(options?.neo4jVersion ?? "4.4");
+    const neo4jDatabaseInfo = new Neo4jDatabaseInfo(MIN_NEO4J_VERSION);
     let contextValue: Record<string, any> = {
         executionContext: driverBuilder.instance(),
         neo4jDatabaseInfo,

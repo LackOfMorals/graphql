@@ -5,9 +5,6 @@
 
 import type { GraphQLSchema } from "graphql";
 import type { Driver, Session } from "neo4j-driver";
-import * as semver from "semver";
-import { Neo4jDatabaseInfo } from "../../../classes/Neo4jDatabaseInfo";
-import type { Neo4jGraphQLComposedContext } from "./wrap-query-and-mutation";
 
 describe("wrapper test", () => {
     let fakeSession: Session;
@@ -58,48 +55,14 @@ describe("wrapper test", () => {
         expect(resolverDecorator).toBeInstanceOf(Function);
     });
 
-    test("should initialise neo4jDatabaseInfo, by using dbms.components, if it's not initialised (no version in the Context)", async () => {
+    test("runs the resolver without querying the database first", async () => {
         const resolverDecorator = wrapResolver(wrapResolverArgs);
-        const resolvedResult = "Resolved value";
-        executeRead.mockReturnValueOnce({
-            records: [["4.4.0", "enterprise"]],
-        });
-        const resolver = vi.fn((_root, _args, context: Neo4jGraphQLComposedContext) => {
-            expect(context).toBeDefined();
-            expect(context.neo4jDatabaseInfo).toBeDefined();
-            expect(context.neo4jDatabaseInfo?.edition).toBe("enterprise");
-            expect(context.neo4jDatabaseInfo?.version).toEqual(semver.coerce("4.4.0"));
-            return resolvedResult;
-        });
-        const wrappedResolver = resolverDecorator(resolver);
-        const res = await wrappedResolver({}, {}, {}, {});
-        expect(res).toBe(resolvedResult);
-        expect(executeRead).toHaveBeenCalledTimes(1);
+        const resolver = vi.fn(() => "Resolved value");
+
+        const res = await resolverDecorator(resolver)({}, {}, {}, {});
+
+        expect(res).toBe("Resolved value");
         expect(resolver).toHaveBeenCalledTimes(1);
-    });
-
-    test("should not invoke dbms.components if neo4jDatabaseInfo is already initialised", async () => {
-        const resolverDecorator = wrapResolver(wrapResolverArgs);
-        const resolvedResult = "Resolved value";
-        const resolver = (_root, _args, context: Neo4jGraphQLComposedContext) => {
-            expect(context).toBeDefined();
-            expect(context.neo4jDatabaseInfo).toBeDefined();
-            expect(context.neo4jDatabaseInfo).toEqual(new Neo4jDatabaseInfo("4.3.0", "enterprise"));
-            return resolvedResult;
-        };
-
-        executeRead.mockReturnValueOnce({
-            records: [["4.3.0", "enterprise"]],
-        });
-        const wrappedResolver = resolverDecorator(resolver);
-        const firstRes = await wrappedResolver({}, {}, {}, {});
-        expect(firstRes).toBe(resolvedResult);
-        expect(executeRead).toHaveBeenCalledTimes(1);
-        executeRead.mockReturnValueOnce({
-            records: [["4.4.0", "enterprise"]],
-        });
-        const secondRes = await wrappedResolver({}, {}, {}, {});
-        expect(secondRes).toBe(resolvedResult);
-        expect(executeRead).toHaveBeenCalledTimes(1);
+        expect(executeRead).not.toHaveBeenCalled();
     });
 });

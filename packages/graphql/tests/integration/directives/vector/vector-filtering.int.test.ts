@@ -18,7 +18,6 @@ describe("@vector directive - filtering", () => {
 
     let driver: Driver;
     let MULTIDB_SUPPORT = true;
-    let VECTOR_SUPPORT = true;
     let neoSchema: Neo4jGraphQL;
 
     let Movie: UniqueType;
@@ -40,14 +39,6 @@ describe("@vector directive - filtering", () => {
     };
 
     beforeAll(async () => {
-        const dbInfo = await testHelper.getDatabaseInfo();
-        // No vector support, so we skip tests
-        if (!dbInfo.gte("5.15")) {
-            VECTOR_SUPPORT = false;
-            await testHelper.close();
-            return;
-        }
-
         const databaseName = generate({ readable: true, charset: "alphabetic" });
 
         try {
@@ -111,7 +102,7 @@ describe("@vector directive - filtering", () => {
     });
 
     afterAll(async () => {
-        if (MULTIDB_SUPPORT && VECTOR_SUPPORT) {
+        if (MULTIDB_SUPPORT) {
             await testHelper.dropDatabase();
             await testHelper.close();
         }
@@ -125,11 +116,6 @@ describe("@vector directive - filtering", () => {
         }
 
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         const query = `
                 query($vector: [Float!]) {
                     ${queryName}(vector: $vector,where: { node: { title_CONTAINS: "Another" } }) {
@@ -173,11 +159,6 @@ describe("@vector directive - filtering", () => {
         }
 
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         const query = `
                 query($vector: [Float!]) {
                     ${queryName}(vector: $vector, where: { score: {min: 0.5, max: 0.99 }}) {

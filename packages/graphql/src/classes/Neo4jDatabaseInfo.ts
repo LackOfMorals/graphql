@@ -6,7 +6,6 @@
 import * as semver from "semver";
 import { DBMS_COMPONENTS_QUERY } from "../constants";
 import type { Driver, SessionConfig } from "neo4j-driver";
-import type { Executor } from "./Executor";
 
 export type Neo4jEdition = "enterprise" | "community";
 
@@ -58,13 +57,6 @@ export class Neo4jDatabaseInfo {
     isAura(): boolean {
         return this.rawVersion.includes("aura");
     }
-}
-
-export async function getNeo4jDatabaseInfo(executor: Executor): Promise<Neo4jDatabaseInfo> {
-    const { records } = await executor.execute(DBMS_COMPONENTS_QUERY, {}, "READ");
-    const rawRow = records[0] as any;
-    const [rawVersion, edition] = rawRow as [string, Neo4jEdition];
-    return new Neo4jDatabaseInfo(rawVersion, edition);
 }
 
 /**

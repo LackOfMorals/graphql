@@ -23,7 +23,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     let driver: Driver;
     let MULTIDB_SUPPORT = true;
-    let VECTOR_SUPPORT = true;
     let neoSchema: Neo4jGraphQL;
 
     let Movie: UniqueType;
@@ -84,14 +83,6 @@ describe("@vector directive - maxPhraseLength", () => {
     }
 
     beforeAll(async () => {
-        const dbInfo = await testHelper.getDatabaseInfo();
-        // No vector support, so we skip tests
-        if (!dbInfo.gte("5.15")) {
-            VECTOR_SUPPORT = false;
-            await testHelper.close();
-            return;
-        }
-
         const databaseName = generate({ readable: true, charset: "alphabetic" });
 
         try {
@@ -192,7 +183,7 @@ describe("@vector directive - maxPhraseLength", () => {
     });
 
     afterAll(async () => {
-        if (MULTIDB_SUPPORT && VECTOR_SUPPORT) {
+        if (MULTIDB_SUPPORT) {
             await testHelper.dropDatabase();
             await testHelper.close();
         }
@@ -200,11 +191,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     test("over-limit phrase returns an error with the limit and phrase length, and no data", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -235,11 +221,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     test("surrogate-pair phrase length is counted by code points, not UTF-16 code units", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -272,11 +253,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     test("over-limit phrase supplied via variables is enforced identically to an inline literal", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -309,11 +285,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     test("at-limit phrase succeeds", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -335,11 +306,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     test("under-limit phrase succeeds", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -361,11 +327,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     test("indexes on the same type enforce their limits independently", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -406,11 +367,6 @@ describe("@vector directive - maxPhraseLength", () => {
 
     test("vector (float list) query is not subject to a phrase limit and queries the database normally", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");

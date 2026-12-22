@@ -21,7 +21,6 @@ describe("@vector directive - Auth", () => {
     let databaseName: string;
     let driver: Driver;
     let MULTIDB_SUPPORT = true;
-    let VECTOR_SUPPORT = true;
 
     let Movie: UniqueType;
     let Person: UniqueType;
@@ -51,14 +50,6 @@ describe("@vector directive - Auth", () => {
     };
 
     beforeEach(async () => {
-        const dbInfo = await testHelper.getDatabaseInfo();
-        // No vector support, so we skip tests
-        if (!dbInfo.gte("5.15")) {
-            VECTOR_SUPPORT = false;
-            await testHelper.close();
-            return;
-        }
-
         databaseName = generate({ readable: true, charset: "alphabetic" });
         try {
             await testHelper.createDatabase(databaseName);
@@ -109,7 +100,7 @@ describe("@vector directive - Auth", () => {
     });
 
     afterEach(async () => {
-        if (MULTIDB_SUPPORT && VECTOR_SUPPORT) {
+        if (MULTIDB_SUPPORT) {
             await testHelper.dropDatabase();
             await testHelper.close();
         }
@@ -117,11 +108,6 @@ describe("@vector directive - Auth", () => {
 
     test("Works with @authorization filter where when authenticated", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -192,11 +178,6 @@ describe("@vector directive - Auth", () => {
 
     test("Works with @authorization where when unauthenticated", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -261,11 +242,6 @@ describe("@vector directive - Auth", () => {
 
     test("Works with @authorization 'roles' when authenticated", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -353,11 +329,6 @@ describe("@vector directive - Auth", () => {
 
     test("Works with @authorization roles when unauthenticated", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -422,11 +393,6 @@ describe("@vector directive - Auth", () => {
 
     test("Works with @authorization allow when all match", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -498,11 +464,6 @@ describe("@vector directive - Auth", () => {
 
     test("Works with @authorization allow when one match", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");
@@ -563,11 +524,6 @@ describe("@vector directive - Auth", () => {
 
     test("Works with @authorization roles when only READ operation is specified", async () => {
         // Skip if vector not supported
-        if (!VECTOR_SUPPORT) {
-            console.log("VECTOR SUPPORT NOT AVAILABLE - SKIPPING");
-            return;
-        }
-
         // Skip if multi-db not supported
         if (!MULTIDB_SUPPORT) {
             console.log("MULTIDB_SUPPORT NOT AVAILABLE - SKIPPING");

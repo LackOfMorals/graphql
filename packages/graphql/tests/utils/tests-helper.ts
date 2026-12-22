@@ -12,7 +12,6 @@ import { Neo4jGraphQL, Neo4jGraphQLSubscriptionsCDCEngine } from "../../src";
 import { Neo4jDatabaseInfo } from "../../src/classes";
 import type { Neo4jGraphQLSessionConfig } from "../../src/classes/Executor";
 import type { Neo4jEdition } from "../../src/classes/Neo4jDatabaseInfo";
-import { ADD_CYPHER_VERSION_PREFIX } from "./constants";
 import { createBearerToken } from "./create-bearer-token";
 import { UniqueType } from "./graphql-types";
 import { NeoExpectCypher } from "./neo-expect/expect-cypher";
@@ -242,9 +241,6 @@ export class TestHelper {
         return {
             executionContext: driver,
             sessionConfig,
-            cypherQueryOptions: {
-                addVersionPrefix: ADD_CYPHER_VERSION_PREFIX,
-            },
             ...(options || {}),
         };
     }

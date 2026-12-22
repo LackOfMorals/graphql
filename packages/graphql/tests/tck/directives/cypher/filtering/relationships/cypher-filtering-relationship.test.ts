@@ -49,7 +49,7 @@ describe("cypher directive filtering - Relationship", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -113,7 +113,7 @@ describe("cypher directive filtering - Relationship", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -177,7 +177,7 @@ describe("cypher directive filtering - Relationship", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -241,7 +241,7 @@ describe("cypher directive filtering - Relationship", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -304,7 +304,7 @@ describe("cypher directive filtering - Relationship", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -395,7 +395,7 @@ describe("cypher directive filtering - Relationship", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {

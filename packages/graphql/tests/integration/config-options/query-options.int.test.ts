@@ -98,7 +98,7 @@ describe("query options", () => {
 
         const result = await testHelper.executeGraphQL(query, {
             variableValues: { id },
-            contextValue: { cypherQueryOptions: { runtime: "interpreted", addVersionPrefix: false } },
+            contextValue: { cypherQueryOptions: { runtime: "interpreted" } },
         });
 
         expect(result.errors).toBeFalsy();

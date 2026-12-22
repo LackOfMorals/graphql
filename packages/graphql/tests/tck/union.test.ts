@@ -62,7 +62,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (*) {
@@ -111,7 +111,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (*) {
@@ -167,7 +167,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WHERE this.title = $param0
             CALL (this) {
@@ -232,7 +232,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Movie)
               SET this0.title = $param0
@@ -272,7 +272,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WITH *
@@ -314,7 +314,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Movie)
               SET this0.title = $param0
@@ -368,7 +368,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE this.title = $param0
@@ -410,7 +410,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE this.title = $param0
@@ -453,7 +453,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE this.title = $param0
@@ -495,7 +495,7 @@ describe("Cypher Union", () => {
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             WHERE this.title = $param0

@@ -52,7 +52,7 @@ describe("tck/rfs/022 subquery projection", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WHERE this.released = $param0
                 CALL (this) {
@@ -95,7 +95,7 @@ describe("tck/rfs/022 subquery projection", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WHERE this.released = $param0
                 CALL (this) {
@@ -185,7 +185,7 @@ describe("tck/rfs/022 subquery projection", () => {
             });
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WHERE this.released = $param0
                 CALL (this) {

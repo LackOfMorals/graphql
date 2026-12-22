@@ -5,6 +5,7 @@
 
 import type { Session } from "neo4j-driver";
 import { REQUIRED_APOC_FUNCTIONS } from "../../constants";
+import { withCypherVersion } from "../../utils/with-cypher-version";
 
 export async function verifyFunctions(sessionFactory: () => Session): Promise<void> {
     const session = sessionFactory();
@@ -17,7 +18,7 @@ export async function verifyFunctions(sessionFactory: () => Session): Promise<vo
     `;
 
     try {
-        const result = await session.run<{ functions: string[] }>(cypher);
+        const result = await session.run<{ functions: string[] }>(withCypherVersion(cypher));
         const record = result.records[0]?.toObject();
         if (!record) throw new Error("verifyFunctions failed to get functions");
 

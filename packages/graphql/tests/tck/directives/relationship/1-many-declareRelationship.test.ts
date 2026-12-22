@@ -96,7 +96,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Person)
               SET this0.name = $param0
@@ -150,7 +150,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             WHERE this.name = $param0
             WITH *
@@ -226,7 +226,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL (*) {
               MATCH (this0:Movie)
               CALL (this0) {
@@ -398,7 +398,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL (*) {
               MATCH (this0:Movie)
               CALL (this0) {
@@ -578,7 +578,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL (*) {
               MATCH (this0:Movie)
               WHERE EXISTS {
@@ -623,7 +623,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL (*) {
               MATCH (this0:Dog)
               WHERE (EXISTS {
@@ -715,7 +715,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL (*) {
               MATCH (this0:Movie)
               WHERE EXISTS {
@@ -763,7 +763,7 @@ describe("1-many relationships with Interfaces and declared relationships", () =
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL (*) {
               MATCH (this0:Dog)
               WHERE (EXISTS {

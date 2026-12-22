@@ -47,7 +47,7 @@ describe("https://github.com/neo4j/graphql/issues/1687", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Genre)
             WHERE (EXISTS {
               MATCH (this)<-[this0:HAS_GENRE]-(this1)

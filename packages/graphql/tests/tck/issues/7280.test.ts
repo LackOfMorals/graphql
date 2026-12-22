@@ -100,7 +100,7 @@ describe("https://github.com/neo4j/graphql/issues/7280", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               CREATE (this0:Asset)
               SET this0.id = $param0

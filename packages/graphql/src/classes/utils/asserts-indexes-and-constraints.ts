@@ -8,6 +8,7 @@ import type { Driver, Session } from "neo4j-driver";
 import { DEBUG_EXECUTE } from "../../constants";
 import type { Neo4jGraphQLSchemaModel } from "../../schema-model/Neo4jGraphQLSchemaModel";
 import type { ConcreteEntity } from "../../schema-model/entity/ConcreteEntity";
+import { withCypherVersion } from "../../utils/with-cypher-version";
 import type { Neo4jGraphQLSessionConfig } from "../Executor";
 
 const debug = Debug(DEBUG_EXECUTE);
@@ -51,7 +52,7 @@ async function getExistingIndexes({ session }: { session: Session }): Promise<Ex
     `;
 
     debug(`About to execute Cypher: ${indexesCypher}`);
-    const indexesResult = await session.run(indexesCypher);
+    const indexesResult = await session.run(withCypherVersion(indexesCypher));
 
     indexesResult.records.forEach((record) => {
         const index = record.toObject();
@@ -180,7 +181,9 @@ async function getMissingConstraints({ session }: { session: Session }): Promise
 
     const constraintsCypher = "SHOW UNIQUE CONSTRAINTS";
     debug(`About to execute Cypher: ${constraintsCypher}`);
-    const constraintsResult = await session.run<{ labelsOrTypes: [string]; properties: [string] }>(constraintsCypher);
+    const constraintsResult = await session.run<{ labelsOrTypes: [string]; properties: [string] }>(
+        withCypherVersion(constraintsCypher)
+    );
 
     constraintsResult.records
         .map((record) => {

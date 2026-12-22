@@ -75,7 +75,7 @@ describe("Cypher coalesce()", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:User)
             WHERE (coalesce(this.id, '00000000-00000000-00000000-00000000') = $param0 AND coalesce(this.name, 'Jane Smith') =~ $param1 AND coalesce(this.numberOfFriends, 0) > $param2 AND coalesce(this.rating, 2.5) < $param3 AND this.fromInterface = $param4 AND coalesce(this.toBeOverridden, 'Overridden') = $param5 AND NOT (coalesce(this.verified, false) = $param6))
             RETURN this { name: coalesce(this.name, 'Jane Smith') } AS this"
@@ -132,7 +132,7 @@ describe("Cypher coalesce()", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WHERE coalesce(this.status, 'ACTIVE') = $param0
             RETURN this { .id, status: coalesce(this.status, 'ACTIVE') } AS this"
@@ -190,7 +190,7 @@ describe("Cypher coalesce()", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
@@ -251,7 +251,7 @@ describe("Cypher coalesce()", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)

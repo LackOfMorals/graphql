@@ -44,7 +44,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -112,7 +112,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -185,7 +185,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               MATCH (this)<-[:ACTED_IN]-(this0:Actor)
@@ -265,7 +265,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               MATCH (this)<-[:ACTED_IN]-(this0:Actor)
@@ -353,7 +353,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
@@ -421,7 +421,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -506,7 +506,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               MATCH (this)<-[this0:ACTED_IN]-(this1:Actor)
@@ -592,7 +592,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               MATCH (this)<-[this0:ACTED_IN]-(this1:Actor)
@@ -678,7 +678,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -743,7 +743,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
@@ -818,7 +818,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               MATCH (this)<-[this0:ACTED_IN]-(this1:Actor)
@@ -880,7 +880,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -943,7 +943,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
@@ -1005,7 +1005,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
@@ -1058,7 +1058,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -1137,7 +1137,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -1216,7 +1216,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[:ACTED_IN]->(this0:Movie)
@@ -1302,7 +1302,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
@@ -1367,7 +1367,7 @@ describe("https://github.com/neo4j/graphql/issues/2803", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             CALL (this) {
               MATCH (this)-[this0:ACTED_IN]->(this1:Movie)

@@ -49,7 +49,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WITH *
                 LIMIT $param0
@@ -78,7 +78,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Show)
                 WITH *
                 LIMIT $param0
@@ -107,7 +107,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Show)
                 WITH *
                 LIMIT $param0
@@ -141,7 +141,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WITH *
                 LIMIT $param0
@@ -188,7 +188,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WITH *
                 LIMIT $param0
@@ -240,7 +240,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WITH *
                 LIMIT $param0
@@ -292,7 +292,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Festival)
                 CALL (this) {
                   MATCH (this)<-[this0:PART_OF]-(this1:Show)
@@ -334,7 +334,7 @@ describe("tck/rfcs/query-limits", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Movie)
                 WITH *
                 LIMIT $param0

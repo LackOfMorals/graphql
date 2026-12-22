@@ -88,7 +88,7 @@ describe("https://github.com/neo4j/graphql/issues/2709", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Film)
             WHERE EXISTS {
               MATCH (this)<-[this0:DISTRIBUTED_BY]-(this1)
@@ -121,7 +121,7 @@ describe("https://github.com/neo4j/graphql/issues/2709", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Film)
             WHERE EXISTS {
               MATCH (this)<-[this0:DISTRIBUTED_BY]-(this1)
@@ -220,7 +220,7 @@ describe("https://github.com/neo4j/graphql/issues/2709 union parity", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Film)
             WHERE EXISTS {
               MATCH (this)<-[this0:DISTRIBUTED_BY]-(this1:Netflix)
@@ -251,7 +251,7 @@ describe("https://github.com/neo4j/graphql/issues/2709 union parity", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Film)
             WHERE EXISTS {
               MATCH (this)<-[this0:DISTRIBUTED_BY]-(this1:Dishney)
@@ -278,7 +278,7 @@ describe("https://github.com/neo4j/graphql/issues/2709 union parity", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Film)
             WHERE EXISTS {
               MATCH (this)<-[this0:DISTRIBUTED_BY]-(this1:Dishney)

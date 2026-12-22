@@ -26,17 +26,16 @@ import {
 } from "../constants";
 import { debugCypherAndParams } from "../debug/debug-cypher-and-params";
 import type { CypherQueryOptions } from "../types";
-import { isInArray } from "../utils/is-in-array";
+import { withCypherVersion } from "../utils/with-cypher-version";
 import {
     Neo4jGraphQLAuthenticationError,
     Neo4jGraphQLConstraintValidationError,
+    Neo4jGraphQLError,
     Neo4jGraphQLForbiddenError,
     Neo4jGraphQLRelationshipValidationError,
 } from "./Error";
 
 const debug = Debug(DEBUG_EXECUTE);
-
-export const SUPPORTED_CYPHER_VERSION = "5";
 
 interface DriverLike {
     session(config);
@@ -100,6 +99,11 @@ export class Executor {
             metadata: undefined,
         },
     }: ExecutorConstructorParam) {
+        if (cypherQueryOptions && "addVersionPrefix" in cypherQueryOptions) {
+            throw new Neo4jGraphQLError(
+                "cypherQueryOptions.addVersionPrefix was removed in @neo4j/graphql 8.0.0: every query runs as CYPHER 25. Remove the option."
+            );
+        }
         this.executionContext = executionContext;
         this.cypherQueryOptions = cypherQueryOptions;
         this.sessionConfig = sessionConfig;
@@ -167,26 +171,11 @@ export class Executor {
     }
 
     private addCypherOptionsToQuery(query: string): string {
-        const cypherVersion = this.getCypherVersionStatement();
-
-        const cypherQueryOptions = this.getCypherQueryOptionsStatement();
-
-        return `${cypherVersion}${cypherQueryOptions}${query}`;
-    }
-
-    private getCypherVersionStatement(): string {
-        const addVersionPrefixDefault = true;
-        if (this.cypherQueryOptions?.addVersionPrefix ?? addVersionPrefixDefault) {
-            return `CYPHER ${SUPPORTED_CYPHER_VERSION}\n`;
-        }
-        return "";
+        return withCypherVersion(`${this.getCypherQueryOptionsStatement()}${query}`);
     }
 
     private getCypherQueryOptionsStatement(): string {
-        const ignoredCypherQueryOptions: Array<keyof CypherQueryOptions> = ["addVersionPrefix"];
-        const cypherQueryOptions = Object.entries(this.cypherQueryOptions ?? []).filter(([key, _value]) => {
-            return !isInArray(ignoredCypherQueryOptions, key);
-        });
+        const cypherQueryOptions = Object.entries(this.cypherQueryOptions ?? {});
         if (cypherQueryOptions.length) {
             return `CYPHER ${cypherQueryOptions
                 .map(([key, value]) => {

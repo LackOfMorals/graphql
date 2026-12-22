@@ -49,7 +49,7 @@ describe("1-to-many relationships on object types", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             UNWIND $create_param0 AS create_var0
             CALL (create_var0) {
               CREATE (create_this1:Movie)
@@ -110,7 +110,7 @@ describe("1-to-many relationships on object types", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             CALL (*) {
@@ -147,7 +147,7 @@ describe("1-to-many relationships on object types", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               MATCH (this)-[this0:DIRECTED]->(this1:Movie)
@@ -175,7 +175,7 @@ describe("1-to-many relationships on object types", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WHERE EXISTS {
               MATCH (this)<-[:DIRECTED]-(this0:Person)
@@ -214,7 +214,7 @@ describe("1-to-many relationships on object types", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             WHERE EXISTS {
               MATCH (this)-[:DIRECTED]->(this0:Movie)
@@ -266,7 +266,7 @@ describe("1-to-many relationships on object types", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WHERE EXISTS {
               MATCH (this)<-[this0:DIRECTED]-(this1:Person)
@@ -323,7 +323,7 @@ describe("1-to-many relationships on object types", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             WHERE EXISTS {
               MATCH (this)-[this0:DIRECTED]->(this1:Movie)

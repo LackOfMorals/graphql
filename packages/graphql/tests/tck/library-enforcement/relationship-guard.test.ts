@@ -63,7 +63,7 @@ describe("to-one relationship mutations (opt-in)", () => {
     test("connect", async () => {
         const result = await translateQuery(neoSchema, connectEmployer);
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -83,7 +83,7 @@ describe("to-one relationship mutations (opt-in)", () => {
     test("disconnect", async () => {
         const result = await translateQuery(neoSchema, disconnectEmployer);
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -126,7 +126,7 @@ describe("library-side relationship guard (flag on)", () => {
     test("optional to-one connect: lock, create, validate count > 1", async () => {
         const result = await translateQuery(neoSchema, mutation("employer", "connect", "c"));
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -161,7 +161,7 @@ describe("library-side relationship guard (flag on)", () => {
     test("required to-one connect: validate count <> 1", async () => {
         const result = await translateQuery(neoSchema, mutation("spouse", "connect", "b"));
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -187,7 +187,7 @@ describe("library-side relationship guard (flag on)", () => {
     test("required to-one disconnect: lock, delete, validate count <> 1", async () => {
         const result = await translateQuery(neoSchema, mutation("spouse", "disconnect", "b"));
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -213,7 +213,7 @@ describe("library-side relationship guard (flag on)", () => {
     test("required list disconnect: lock, delete, validate count < 1", async () => {
         const result = await translateQuery(neoSchema, mutation("tags", "disconnect", "t"));
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -263,7 +263,7 @@ describe("library-side relationship guard (flag on)", () => {
             `
         );
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -338,7 +338,7 @@ describe("required relationships on create (flag on)", () => {
     test("entity with required relationships: validates after nested writes", async () => {
         const result = await translateQuery(flagOn, createWithTags);
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           CALL {
             CREATE (this0:Person)
             SET this0.name = $param0
@@ -389,7 +389,7 @@ describe("delete guard (flag on)", () => {
     test("deleting a node that others require: capture and lock, delete, aggregate, validate survivors", async () => {
         const result = await translateQuery(flagOn, deleteTags);
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Tag)
           WHERE this.name = $param0
           WITH *
@@ -445,7 +445,7 @@ describe("nested create guard (flag on)", () => {
             `
         );
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -489,7 +489,7 @@ describe("nested delete guard (flag on)", () => {
             `
         );
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -533,7 +533,7 @@ describe("nested delete guard (flag on)", () => {
             `
         );
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WHERE this.name = $param0
           WITH *

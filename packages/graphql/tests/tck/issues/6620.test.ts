@@ -189,7 +189,7 @@ describe("https://github.com/neo4j/graphql/issues/6620", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Car)
             WITH *
             WHERE this.name = $param0
@@ -225,7 +225,7 @@ describe("https://github.com/neo4j/graphql/issues/6620", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Car)
             WITH *
             WHERE (this.name = $param0 AND (this.accessibleBy IS NULL OR ($jwt.permission_Car_node_UPDATE IS NOT NULL AND this.accessibleBy IN $jwt.permission_Car_node_UPDATE)))
@@ -426,7 +426,7 @@ describe("https://github.com/neo4j/graphql/issues/6620 validate", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Car)
             WITH *
             WHERE this.name = $param0
@@ -467,7 +467,7 @@ describe("https://github.com/neo4j/graphql/issues/6620 validate", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Car)
             WITH *
             WHERE this.name = $param0

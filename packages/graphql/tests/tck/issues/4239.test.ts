@@ -66,7 +66,7 @@ describe("https://github.com/neo4j/graphql/issues/4239", () => {
         const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "4.4" });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND size([(this)<-[this1:DIRECTED]-(this0:Person) WHERE ($jwt.sub IS NOT NULL AND this0.id = $jwt.sub) | 1]) > 0), '@neo4j/graphql/FORBIDDEN', [])
@@ -122,7 +122,7 @@ describe("https://github.com/neo4j/graphql/issues/4239", () => {
         const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "4.4" });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {
@@ -186,7 +186,7 @@ describe("https://github.com/neo4j/graphql/issues/4239", () => {
         const result = await translateQuery(neoSchema, query, { token, neo4jVersion: "5.0" });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             WITH *
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {

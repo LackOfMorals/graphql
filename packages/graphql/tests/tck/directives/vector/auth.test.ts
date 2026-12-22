@@ -71,7 +71,7 @@ describe("Cypher -> vector -> Auth", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL db.index.vector.queryNodes('movie_index', 4, $param0) YIELD node AS this0, score AS var1
             WHERE ($param1 IN labels(this0) AND ($isAuthenticated = true AND EXISTS {
               MATCH (this0)<-[:DIRECTED]-(this2:Person)
@@ -269,7 +269,7 @@ describe("Cypher -> vector -> Auth", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL db.index.vector.queryNodes('movie_index', 4, $param0) YIELD node AS this0, score AS var1
             WHERE $param1 IN labels(this0)
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {
@@ -470,7 +470,7 @@ describe("Cypher -> vector -> Auth", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL db.index.vector.queryNodes('movie_index', 4, $param0) YIELD node AS this0, score AS var1
             WHERE $param1 IN labels(this0)
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND (EXISTS {
@@ -676,7 +676,7 @@ describe("Cypher -> vector -> Auth", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL db.index.vector.queryNodes('movie_index', 4, $param0) YIELD node AS this0, score AS var1
             WHERE $param1 IN labels(this0)
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {
@@ -882,7 +882,7 @@ describe("Cypher -> vector -> Auth", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL db.index.vector.queryNodes('movie_index', 4, $param0) YIELD node AS this0, score AS var1
             WHERE $param1 IN labels(this0)
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND (EXISTS {
@@ -1092,7 +1092,7 @@ describe("Cypher -> vector -> Auth", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL db.index.vector.queryNodes('movie_index', 4, $param0) YIELD node AS this0, score AS var1
             WHERE $param1 IN labels(this0)
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND EXISTS {
@@ -1296,7 +1296,7 @@ describe("Cypher -> vector -> Auth", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL db.index.vector.queryNodes('movie_index', 4, $param0) YIELD node AS this0, score AS var1
             WHERE $param1 IN labels(this0)
             CALL apoc.util.validate(NOT ($isAuthenticated = true AND (EXISTS {

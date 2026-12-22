@@ -70,7 +70,7 @@ describe("Cypher Delete - union", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             WHERE this.name = $param0
             DETACH DELETE this"
@@ -98,7 +98,7 @@ describe("Cypher Delete - union", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             WHERE this.name = $param0
             WITH *
@@ -145,7 +145,7 @@ describe("Cypher Delete - union", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             WHERE this.name = $param0
             WITH *
@@ -202,7 +202,7 @@ describe("Cypher Delete - union", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             WHERE this.name = $param0
             WITH *
@@ -262,7 +262,7 @@ describe("Cypher Delete - union", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Actor)
             WHERE this.name = $param0
             WITH *

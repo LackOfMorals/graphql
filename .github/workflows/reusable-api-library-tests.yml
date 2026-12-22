@@ -20,11 +20,12 @@ jobs:
           - 2/4
           - 3/4
           - 4/4
+        # The supported floor is Neo4j 2026.11 (ADR-0001)
         version:
           [
-            { graphql: "^15.0.0", neo4j: "5-enterprise" },
-            { graphql: "^16.0.0", neo4j: "5-community" },
-            { graphql: "^16.0.0", neo4j: "5-enterprise" },
+            { graphql: "^15.0.0", neo4j: "2026.11-enterprise" },
+            { graphql: "^16.0.0", neo4j: "2026.11-community" },
+            { graphql: "^16.0.0", neo4j: "2026.11-enterprise" },
           ]
 
     services:
@@ -59,7 +60,7 @@ jobs:
 
     services:
       neo4j:
-        image: neo4j:5-enterprise
+        image: neo4j:2026.11-enterprise
         env:
           NEO4J_AUTH: neo4j/password
           NEO4J_PLUGINS: '["apoc"]'

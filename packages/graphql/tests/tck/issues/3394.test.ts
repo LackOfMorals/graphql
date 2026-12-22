@@ -41,7 +41,7 @@ describe("https://github.com/neo4j/graphql/issues/3394", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Product)
             WITH *
             ORDER BY this.fg_item DESC
@@ -67,7 +67,7 @@ describe("https://github.com/neo4j/graphql/issues/3394", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Employee)
             CALL (this) {
               MATCH (this)-[this0:CAN_ACCESS]->(this1:Product)
@@ -100,7 +100,7 @@ describe("https://github.com/neo4j/graphql/issues/3394", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this0:Product)
                 WITH collect({node: this0}) AS edges
                 CALL (edges) {
@@ -136,7 +136,7 @@ describe("https://github.com/neo4j/graphql/issues/3394", () => {
             const result = await translateQuery(neoSchema, query);
 
             expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-                "CYPHER 5
+                "CYPHER 25
                 MATCH (this:Employee)
                 CALL (this) {
                   MATCH (this)-[this0:CAN_ACCESS]->(this1:Product)

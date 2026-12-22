@@ -67,7 +67,7 @@ describe("https://github.com/neo4j/graphql/issues/1249", () => {
         const result = await translateQuery(neoSchema, query, { contextValues: { cypherParams: { tenant: "BULK" } } });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Bulk&BULK)
             CALL (this) {
               MATCH (this)-[this0:MATERIAL_BULK]->(this1:Material)

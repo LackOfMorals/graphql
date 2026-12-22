@@ -51,7 +51,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -119,7 +119,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -196,7 +196,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -273,7 +273,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -343,7 +343,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {
@@ -429,7 +429,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -547,7 +547,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -664,7 +664,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -781,7 +781,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -899,7 +899,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -1017,7 +1017,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -1134,7 +1134,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -1251,7 +1251,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query, { token });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -1371,7 +1371,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Person)
             CALL (this) {
               CALL (this) {
@@ -1489,7 +1489,7 @@ describe("cypher directive filtering - One To One Relationship - deprecated", ()
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Movie)
             CALL (this) {
               CALL (this) {

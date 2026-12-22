@@ -40,7 +40,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -70,7 +70,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -100,7 +100,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -130,7 +130,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -160,7 +160,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -190,7 +190,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -220,7 +220,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -250,7 +250,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -280,7 +280,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)
@@ -310,7 +310,7 @@ describe("Cypher Aggregations where node with Time - deprecated", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this:Post)
             CALL (this) {
               MATCH (this)<-[this0:LIKES]-(this1:User)

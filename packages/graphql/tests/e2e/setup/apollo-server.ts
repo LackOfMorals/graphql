@@ -19,7 +19,6 @@ import type { AddressInfo } from "ws";
 import { WebSocketServer } from "ws";
 import type { Neo4jGraphQL } from "../../../src";
 import { DefaultComplexityEstimators } from "../../../src/classes";
-import { ADD_CYPHER_VERSION_PREFIX } from "../../utils/constants";
 
 export interface TestGraphQLServer {
     path: string;
@@ -145,21 +144,13 @@ export class ApolloTestServer implements TestGraphQLServer {
                 context: this.customContext
                     ? async (ctx) => {
                           const customContext = await this.customContext!(ctx);
-                          return {
-                              cypherQueryOptions: {
-                                  addVersionPrefix: ADD_CYPHER_VERSION_PREFIX,
-                              },
-                              ...customContext,
-                          };
+                          return customContext;
                       }
                     : // eslint-disable-next-line @typescript-eslint/require-await
                       async ({ req }) => {
                           return {
                               req,
                               token: req.headers.authorization,
-                              cypherQueryOptions: {
-                                  addVersionPrefix: ADD_CYPHER_VERSION_PREFIX,
-                              },
                           };
                       },
             })

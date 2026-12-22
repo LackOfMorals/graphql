@@ -52,7 +52,7 @@ describe("https://github.com/neo4j/graphql/issues/5467", () => {
         });
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             CALL {
               MERGE (t:Test {name: $param0}) SET t.groups = $param1
               return t

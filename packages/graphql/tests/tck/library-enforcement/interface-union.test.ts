@@ -56,7 +56,7 @@ describe("interface and union targets (flag on)", () => {
         expect(cypher.lastIndexOf("DELETE")).toBeLessThan(cypher.indexOf("CREATE"));
         expect(cypher.match(/apoc\.util\.validate/g)).toHaveLength(1);
         expect(cypher).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Person)
           WITH *
           WHERE this.name = $param0
@@ -116,7 +116,7 @@ describe("interface and union targets (flag on)", () => {
         expect(cypher).toMatch(/\(this\d+:Person\)-\[:FAVOURITE\]->\(this\)/);
         expect(cypher).toMatch(/\(this\d+:Person\)-\[:FEATURED\]->\(this\)/);
         expect(cypher).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Movie)
           WHERE this.title = $param0
           WITH *
@@ -153,7 +153,7 @@ describe("interface and union targets (flag on)", () => {
             `
         );
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-          "CYPHER 5
+          "CYPHER 25
           MATCH (this:Series)
           WHERE this.title = $param0
           DETACH DELETE this"

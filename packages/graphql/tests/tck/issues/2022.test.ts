@@ -74,7 +74,7 @@ describe("https://github.com/neo4j/graphql/issues/2022", () => {
         const result = await translateQuery(neoSchema, query);
 
         expect(formatCypher(result.cypher)).toMatchInlineSnapshot(`
-            "CYPHER 5
+            "CYPHER 25
             MATCH (this0:ArtPiece)
             WITH collect({node: this0}) AS edges, count(this0) AS totalCount
             CALL (edges) {

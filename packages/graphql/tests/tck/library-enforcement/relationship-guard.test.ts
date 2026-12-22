@@ -401,7 +401,7 @@ describe("delete guard (flag on)", () => {
           WITH *
           DETACH DELETE this
           WITH collect(var1) AS var2, collect(this) AS var3
-          CALL apoc.util.validate(any(this4 IN apoc.coll.flatten(var2, true) WHERE (NOT (this4 IN apoc.coll.flatten(var3, true)) AND COUNT {
+          CALL apoc.util.validate(any(this4 IN coll.flatten(var2, 2147483647) WHERE (NOT (this4 IN coll.flatten(var3, 2147483647)) AND COUNT {
             (this4)-[:TAGGED]->(this5:Tag)
           } < 1)), '@neo4j/graphql/RELATIONSHIP-REQUIREDPerson.tags must have at least one relationship', [0])"
         `);
@@ -509,7 +509,7 @@ describe("nested delete guard (flag on)", () => {
               DETACH DELETE var6
             }
             WITH collect(var5) AS var7, collect(var4) AS var8
-            CALL apoc.util.validate(any(this9 IN apoc.coll.flatten(var7, true) WHERE (NOT (this9 IN apoc.coll.flatten(var8, true)) AND COUNT {
+            CALL apoc.util.validate(any(this9 IN coll.flatten(var7, 2147483647) WHERE (NOT (this9 IN coll.flatten(var8, 2147483647)) AND COUNT {
               (this9)-[:TAGGED]->(this10:Tag)
             } < 1)), '@neo4j/graphql/RELATIONSHIP-REQUIREDPerson.tags must have at least one relationship', [0])
           }
@@ -552,7 +552,7 @@ describe("nested delete guard (flag on)", () => {
               DETACH DELETE var6
             }
             WITH collect(var5) AS var7, collect(var4) AS var8
-            CALL apoc.util.validate(any(this9 IN apoc.coll.flatten(var7, true) WHERE (NOT (this9 IN (apoc.coll.flatten(var8, true) + [this])) AND COUNT {
+            CALL apoc.util.validate(any(this9 IN coll.flatten(var7, 2147483647) WHERE (NOT (this9 IN (coll.flatten(var8, 2147483647) + [this])) AND COUNT {
               (this9)-[:TAGGED]->(this10:Tag)
             } < 1)), '@neo4j/graphql/RELATIONSHIP-REQUIREDPerson.tags must have at least one relationship', [0])
           }
@@ -565,7 +565,7 @@ describe("nested delete guard (flag on)", () => {
           WITH *
           DETACH DELETE this
           WITH collect(var12) AS var13, collect(this) AS var14
-          CALL apoc.util.validate(any(this15 IN apoc.coll.flatten(var13, true) WHERE (NOT (this15 IN apoc.coll.flatten(var14, true)) AND COUNT {
+          CALL apoc.util.validate(any(this15 IN coll.flatten(var13, 2147483647) WHERE (NOT (this15 IN coll.flatten(var14, 2147483647)) AND COUNT {
             (this15)-[:SPOUSE_OF]->(this16:Person)
           } <> 1)), '@neo4j/graphql/RELATIONSHIP-REQUIREDPerson.spouse must have exactly one relationship', [0])"
         `);

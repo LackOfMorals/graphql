@@ -69,11 +69,11 @@ describe("Cypher -> Connections -> Filtering -> Relationship -> Temporal", () =>
               CALL (edges) {
                 UNWIND edges AS edge
                 WITH edge.node AS this1, edge.relationship AS this0
-                RETURN collect({properties: {startDate: this0.startDate, endDateTime: apoc.date.convertFormat(toString(this0.endDateTime), 'iso_zoned_date_time', 'iso_offset_date_time'), __resolveType: 'ActedIn'}, node: {name: this1.name, __resolveType: 'Actor'}}) AS var2
+                RETURN collect({properties: {startDate: this0.startDate, endDateTime: head([var2 IN [datetime(toString(this0.endDateTime))] WHERE var2 IS NOT NULL | toString(datetime({datetime: var2, timezone: var2.offset}))]), __resolveType: 'ActedIn'}, node: {name: this1.name, __resolveType: 'Actor'}}) AS var3
               }
-              RETURN {edges: var2} AS var3
+              RETURN {edges: var3} AS var4
             }
-            RETURN this { .title, actorsConnection: var3 } AS this"
+            RETURN this { .title, actorsConnection: var4 } AS this"
         `);
 
         expect(formatParams(result.params)).toMatchInlineSnapshot(`

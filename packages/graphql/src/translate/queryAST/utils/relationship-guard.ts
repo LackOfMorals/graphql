@@ -14,6 +14,9 @@ import { apocWrapper } from "../../utils/apoc-wrapper";
 import { getEntityLabels } from "./create-node-from-entity";
 import { isConcreteEntity } from "./is-concrete-entity";
 
+/** The largest depth `coll.flatten` accepts, so it flattens every level of nesting. */
+const FLATTEN_ALL_LEVELS = 2147483647;
+
 /** True when the opt-in library-side relationship guard is enabled. */
 /** The entry at `index` of a list built in step with another (one entry per relationship). A gap is a bug, not a fallback. */
 export function itemAt<T>(items: readonly T[], index: number): T {
@@ -276,7 +279,7 @@ export function createDeleteGuard({
     capture.push(apocWrapper.lockNodes(allAffected));
 
     const flatten = (list: Cypher.Variable) =>
-        new Cypher.Function("apoc.coll.flatten", [list, new Cypher.Literal(true)]);
+        new Cypher.Function("coll.flatten", [list, new Cypher.Literal(FLATTEN_ALL_LEVELS)]);
 
     const validate = ({
         affectedLists,

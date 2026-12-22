@@ -4,7 +4,7 @@
  */
 
 import Cypher from "@neo4j/cypher-builder";
-import { apocWrapper } from "../../../../utils/apoc-wrapper";
+import { formatDateTimeWithOffset } from "../../../../utils/format-datetime";
 import { coalesceValueIfNeeded } from "../../filters/utils/coalesce-if-needed";
 import { AttributeField } from "./AttributeField";
 
@@ -25,17 +25,13 @@ export class DateTimeField extends AttributeField {
         if (this.attribute.typeHelper.isList()) {
             return this.createArrayProjection(targetProperty);
         }
-        return this.createApocConvertFormat(targetProperty);
+        return formatDateTimeWithOffset(targetProperty);
     }
 
     private createArrayProjection(targetProperty: Cypher.Property): Cypher.Expr {
         const comprehensionVariable = new Cypher.Variable();
-        const apocFormat = this.createApocConvertFormat(comprehensionVariable);
+        const formatted = formatDateTimeWithOffset(comprehensionVariable);
 
-        return new Cypher.ListComprehension(comprehensionVariable).in(targetProperty).map(apocFormat);
-    }
-
-    private createApocConvertFormat(variableOrProperty: Cypher.Variable | Cypher.Property): Cypher.Function {
-        return apocWrapper.convertFormat(variableOrProperty, "iso_zoned_date_time", "iso_offset_date_time");
+        return new Cypher.ListComprehension(comprehensionVariable).in(targetProperty).map(formatted);
     }
 }

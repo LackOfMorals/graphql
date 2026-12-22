@@ -76,9 +76,9 @@ describe("Cypher Aggregations Many while Alias fields", () => {
             CALL () {
               MATCH (this:Film)
               WITH DISTINCT this
-              RETURN {_min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), _max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2
+              RETURN {_min: head([var2 IN [datetime(toString(min(this.createdAt)))] WHERE var2 IS NOT NULL | toString(datetime({datetime: var2, timezone: var2.offset}))]), _max: head([var3 IN [datetime(toString(max(this.createdAt)))] WHERE var3 IS NOT NULL | toString(datetime({datetime: var3, timezone: var3.offset}))])} AS var4
             }
-            RETURN {aggregate: {node: {_title: var0, _imdbRating: var1, _createdAt: var2}}} AS this"
+            RETURN {aggregate: {node: {_title: var0, _imdbRating: var1, _createdAt: var4}}} AS this"
         `);
 
         expect(formatParams(result.params)).toMatchInlineSnapshot(`"{}"`);
@@ -128,9 +128,9 @@ describe("Cypher Aggregations Many while Alias fields", () => {
             CALL () {
               MATCH (this:Actor&Person&Alien)
               WITH DISTINCT this
-              RETURN {_min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), _max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2
+              RETURN {_min: head([var2 IN [datetime(toString(min(this.createdAt)))] WHERE var2 IS NOT NULL | toString(datetime({datetime: var2, timezone: var2.offset}))]), _max: head([var3 IN [datetime(toString(max(this.createdAt)))] WHERE var3 IS NOT NULL | toString(datetime({datetime: var3, timezone: var3.offset}))])} AS var4
             }
-            RETURN {aggregate: {node: {_name: var0, _imdbRating: var1, _createdAt: var2}}} AS this"
+            RETURN {aggregate: {node: {_name: var0, _imdbRating: var1, _createdAt: var4}}} AS this"
         `);
 
         expect(formatParams(result.params)).toMatchInlineSnapshot(`"{}"`);

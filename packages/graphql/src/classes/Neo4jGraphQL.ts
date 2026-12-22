@@ -176,10 +176,6 @@ class Neo4jGraphQL {
             throw new Error("neo4j-driver Driver missing");
         }
 
-        if (!this.dbInfo) {
-            this.dbInfo = await this.getNeo4jDatabaseInfo(neo4jDriver, sessionConfig);
-        }
-
         if (!this.schemaModel) {
             throw new Error("Schema Model is not defined");
         }

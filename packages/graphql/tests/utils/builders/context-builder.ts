@@ -7,7 +7,6 @@ import Cypher from "@neo4j/cypher-builder";
 import type { ResolveTree } from "graphql-parse-resolve-info";
 import type * as neo4j from "neo4j-driver";
 import { Executor } from "../../../src/classes/Executor";
-import type { Neo4jDatabaseInfo } from "../../../src/classes/Neo4jDatabaseInfo";
 import { Neo4jGraphQLSchemaModel } from "../../../src/schema-model/Neo4jGraphQLSchemaModel";
 import type { CompositeEntity } from "../../../src/schema-model/entity/CompositeEntity";
 import type { ConcreteEntity } from "../../../src/schema-model/entity/ConcreteEntity";
@@ -26,7 +25,6 @@ export class ContextBuilder extends Builder<Neo4jGraphQLTranslationContext, Neo4
             }),
             executionContext: {} as neo4j.Driver,
             executor: new Executor({ executionContext: {} as neo4j.Driver }),
-            neo4jDatabaseInfo: {} as Neo4jDatabaseInfo,
             features: {},
             authorization: {
                 jwtParam: new Cypher.Param({}),

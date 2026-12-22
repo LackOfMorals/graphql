@@ -7,8 +7,6 @@ import Debug from "debug";
 import type { GraphQLFieldResolver, GraphQLResolveInfo } from "graphql";
 import type { Driver } from "neo4j-driver";
 import { Executor } from "../../../classes/Executor";
-import type { Neo4jDatabaseInfo } from "../../../classes/Neo4jDatabaseInfo";
-import { getNeo4jDatabaseInfo } from "../../../classes/Neo4jDatabaseInfo";
 import type { Neo4jGraphQLAuthorization } from "../../../classes/authorization/Neo4jGraphQLAuthorization";
 import { DEBUG_GRAPHQL } from "../../../constants";
 import { debugGraphQLResolveInfo } from "../../../debug/debug-graphql-resolve-info";
@@ -24,7 +22,6 @@ export type WrapResolverArguments = {
     driver?: Driver;
     jwtPayloadFieldsMap?: Map<string, string>;
     schemaModel: Neo4jGraphQLSchemaModel;
-    dbInfo?: Neo4jDatabaseInfo;
     features: ContextFeatures;
     authorization?: Neo4jGraphQLAuthorization;
 };
@@ -37,15 +34,12 @@ export interface Neo4jGraphQLComposedContext extends Neo4jGraphQLContext {
     features: ContextFeatures;
     executor: Executor;
     authorization: AuthorizationContext;
-    neo4jDatabaseInfo?: Neo4jDatabaseInfo;
     fulltext?: FulltextContext;
     vector?: VectorContext;
 }
 
-let neo4jDatabaseInfo: Neo4jDatabaseInfo;
-
 export const wrapQueryAndMutation =
-    ({ driver, jwtPayloadFieldsMap, schemaModel, dbInfo, authorization, features }: WrapResolverArguments) =>
+    ({ driver, jwtPayloadFieldsMap, schemaModel, authorization, features }: WrapResolverArguments) =>
     (next: GraphQLFieldResolver<any, Neo4jGraphQLComposedContext>) =>
     async (root, args, context: Neo4jGraphQLContext, info: GraphQLResolveInfo) => {
         debugGraphQLResolveInfo(debug, info);
@@ -82,13 +76,6 @@ export const wrapQueryAndMutation =
             },
         });
 
-        if (dbInfo) {
-            neo4jDatabaseInfo = dbInfo;
-        }
-        if (!neo4jDatabaseInfo?.version) {
-            neo4jDatabaseInfo = await getNeo4jDatabaseInfo(executor);
-        }
-
         const internalContext = {
             schemaModel,
             features,
@@ -97,8 +84,6 @@ export const wrapQueryAndMutation =
         };
 
         const finalContext = {
-            // Some TCK tests override this value to generate version-specific Cypher
-            neo4jDatabaseInfo,
             ...context,
             ...internalContext,
         };
